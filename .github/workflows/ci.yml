@@ -22,6 +22,24 @@ jobs:
           fi
           echo "Hygiene check passed: no .env, .vs/, bin/, or obj/ files tracked."
 
+  build-wpf:
+    name: Build WPF Application (.NET 9)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore Employee_Dashboard/Employee_Dashboard.vbproj
+
+      - name: Build WPF application
+        run: dotnet build Employee_Dashboard/Employee_Dashboard.vbproj --configuration Release --no-restore
+
   sql-validation:
     name: MySQL 8.0 Schema & Seed Validation
     runs-on: ubuntu-latest

@@ -755,6 +755,13 @@ Public Class DatabaseHelper
     End Function
 
     Public Shared Function GetPerformance(employeeId As Integer) As (Rating As Integer, Review As String)
+        Dim allowed As Boolean = (employeeId = UserSession.CurrentUserId) OrElse
+                                 (UserSession.HasPermission(Permission.ReadTeamSchedules) AndAlso UserSession.IsSameDepartment(GetEmployeeDepartmentId(employeeId)))
+        If Not allowed Then
+            LogAuditEvent("DENIED_ACCESS", employeeId, "DENIED", $"Blocked performance summary read for employee #{employeeId}")
+            Throw New UnauthorizedAccessException("Access denied: You are not authorized to view this employee's performance summary.")
+        End If
+
         Using conn = GetConnection()
             conn.Open()
             Dim sql As String = "SELECT performance_rating, performance_review FROM performance WHERE employeeID = @eid ORDER BY performanceID DESC LIMIT 1;"
@@ -854,6 +861,11 @@ Public Class DatabaseHelper
     End Function
 
     Public Shared Function ClockIn(employeeId As Integer) As Boolean
+        If employeeId <> UserSession.CurrentUserId Then
+            LogAuditEvent("DENIED_ACCESS", employeeId, "DENIED", $"Blocked clock-in attempt for employee #{employeeId}")
+            Throw New UnauthorizedAccessException("Access denied: You can only clock in for your own account.")
+        End If
+
         Using conn = GetConnection()
             conn.Open()
             Using checkCmd As New MySqlCommand("SELECT COUNT(*) FROM attendance WHERE employeeID = @eid AND date = CURDATE();", conn)
@@ -871,6 +883,11 @@ Public Class DatabaseHelper
     End Function
 
     Public Shared Function ClockOut(employeeId As Integer) As Boolean
+        If employeeId <> UserSession.CurrentUserId Then
+            LogAuditEvent("DENIED_ACCESS", employeeId, "DENIED", $"Blocked clock-out attempt for employee #{employeeId}")
+            Throw New UnauthorizedAccessException("Access denied: You can only clock out for your own account.")
+        End If
+
         Using conn = GetConnection()
             conn.Open()
             Using cmd As New MySqlCommand("UPDATE attendance SET timeout = CURTIME() WHERE employeeID = @eid AND date = CURDATE() AND (timeout IS NULL OR timeout = '00:00:00') ORDER BY attendanceID DESC LIMIT 1;", conn)
@@ -883,6 +900,13 @@ Public Class DatabaseHelper
     End Function
 
     Public Shared Function GetAttendanceRecords(employeeId As Integer) As List(Of AttendanceItem)
+        Dim allowed As Boolean = (employeeId = UserSession.CurrentUserId) OrElse
+                                 (UserSession.HasPermission(Permission.ReadTeamSchedules) AndAlso UserSession.IsSameDepartment(GetEmployeeDepartmentId(employeeId)))
+        If Not allowed Then
+            LogAuditEvent("DENIED_ACCESS", employeeId, "DENIED", $"Blocked attendance history read for employee #{employeeId}")
+            Throw New UnauthorizedAccessException("Access denied: You are not authorized to view this employee's attendance records.")
+        End If
+
         Dim list As New List(Of AttendanceItem)()
         Using conn = GetConnection()
             conn.Open()
@@ -1105,6 +1129,13 @@ Public Class DatabaseHelper
     End Function
 
     Public Shared Function GetUpcomingSchedules(employeeId As Integer) As List(Of ScheduleItem)
+        Dim allowed As Boolean = (employeeId = UserSession.CurrentUserId) OrElse
+                                 (UserSession.HasPermission(Permission.ReadTeamSchedules) AndAlso UserSession.IsSameDepartment(GetEmployeeDepartmentId(employeeId)))
+        If Not allowed Then
+            LogAuditEvent("DENIED_ACCESS", employeeId, "DENIED", $"Blocked schedule read for employee #{employeeId}")
+            Throw New UnauthorizedAccessException("Access denied: You are not authorized to view this employee's schedule.")
+        End If
+
         Dim list As New List(Of ScheduleItem)()
         Using conn = GetConnection()
             conn.Open()
@@ -1171,6 +1202,10 @@ Public Class DatabaseHelper
 
         If HasApprovedLeaveOnDate(targetEmployeeId, schedDate) Then
             Throw New InvalidOperationException($"Cannot assign a shift on {schedDate:MMM dd, yyyy}: the employee has an approved leave on that date.")
+        End If
+
+        If HasOverlappingSchedule(targetEmployeeId, schedDate, schedTime, hours) Then
+            Throw New InvalidOperationException($"Shift conflict on {schedDate:MMM dd, yyyy}: employee #{targetEmployeeId} already has an overlapping shift.")
         End If
 
         Dim success As Boolean = UpsertScheduleRecord(targetEmployeeId, schedDate, schedTime, hours)
@@ -1272,6 +1307,13 @@ Public Class DatabaseHelper
     End Function
 
     Public Shared Function GetLeaveRequests(employeeId As Integer) As List(Of LeaveRequestItem)
+        Dim allowed As Boolean = (employeeId = UserSession.CurrentUserId) OrElse
+                                 (UserSession.HasPermission(Permission.ApproveLeaveRequests) AndAlso UserSession.IsSameDepartment(GetEmployeeDepartmentId(employeeId)))
+        If Not allowed Then
+            LogAuditEvent("DENIED_ACCESS", employeeId, "DENIED", $"Blocked leave history read for employee #{employeeId}")
+            Throw New UnauthorizedAccessException("Access denied: You are not authorized to view this employee's leave requests.")
+        End If
+
         Dim list As New List(Of LeaveRequestItem)()
         Using conn = GetConnection()
             conn.Open()
@@ -1687,11 +1729,6 @@ Public Class DatabaseHelper
 
         Using conn = GetConnection()
             conn.Open()
-            Using cmd As New MySqlCommand("UPDATE job_position SET base_salary = @sal WHERE jobroleID = @jid;", conn)
-                cmd.Parameters.AddWithValue("@sal", baseSalary)
-                cmd.Parameters.AddWithValue("@jid", jobRoleId)
-                cmd.ExecuteNonQuery()
-            End Using
 
             Dim payIdObj As Object = Nothing
             Using checkCmd As New MySqlCommand("SELECT payID FROM payroll WHERE employeeID = @eid ORDER BY pay_period_start DESC, payID DESC LIMIT 1;", conn)
@@ -1720,7 +1757,7 @@ Public Class DatabaseHelper
         End Using
 
         AddNotification(targetEmployeeId, "Your payroll record has been updated by HR & Payroll.")
-        LogAuditEvent("UPDATE_SALARY", targetEmployeeId, "ALLOWED", $"Updated base salary and statutory deductions for employee #{targetEmployeeId}")
+        LogAuditEvent("UPDATE_SALARY", targetEmployeeId, "ALLOWED", $"Updated payroll record and statutory deductions for employee #{targetEmployeeId}")
         Return True
     End Function
 
@@ -1744,6 +1781,11 @@ Public Class DatabaseHelper
     End Function
 
     Public Shared Function GetNotifications(employeeId As Integer) As List(Of NotificationItem)
+        If employeeId <> UserSession.CurrentUserId Then
+            LogAuditEvent("DENIED_ACCESS", employeeId, "DENIED", $"Blocked notification read for employee #{employeeId}")
+            Throw New UnauthorizedAccessException("Access denied: You can only view your own notifications.")
+        End If
+
         CleanOldNotifications()
         Dim list As New List(Of NotificationItem)()
         Using conn = GetConnection()
@@ -1779,14 +1821,20 @@ Public Class DatabaseHelper
     Public Shared Function MarkNotificationAsRead(notifId As Integer) As Boolean
         Using conn = GetConnection()
             conn.Open()
-            Using cmd As New MySqlCommand("UPDATE notification SET is_read = 1 WHERE notifID = @nid;", conn)
+            Using cmd As New MySqlCommand("UPDATE notification SET is_read = 1 WHERE notifID = @nid AND employeeID = @eid;", conn)
                 cmd.Parameters.AddWithValue("@nid", notifId)
+                cmd.Parameters.AddWithValue("@eid", UserSession.CurrentUserId)
                 Return cmd.ExecuteNonQuery() > 0
             End Using
         End Using
     End Function
 
     Public Shared Function MarkAllNotificationsAsRead(employeeId As Integer) As Boolean
+        If employeeId <> UserSession.CurrentUserId Then
+            LogAuditEvent("DENIED_ACCESS", employeeId, "DENIED", $"Blocked mark-all-read for employee #{employeeId}")
+            Throw New UnauthorizedAccessException("Access denied: You can only update your own notifications.")
+        End If
+
         Using conn = GetConnection()
             conn.Open()
             Using cmd As New MySqlCommand("UPDATE notification SET is_read = 1 WHERE employeeID = @eid;", conn)
@@ -1799,8 +1847,9 @@ Public Class DatabaseHelper
     Public Shared Function DeleteNotification(notifId As Integer) As Boolean
         Using conn = GetConnection()
             conn.Open()
-            Using cmd As New MySqlCommand("DELETE FROM notification WHERE notifID = @nid;", conn)
+            Using cmd As New MySqlCommand("DELETE FROM notification WHERE notifID = @nid AND employeeID = @eid;", conn)
                 cmd.Parameters.AddWithValue("@nid", notifId)
+                cmd.Parameters.AddWithValue("@eid", UserSession.CurrentUserId)
                 Return cmd.ExecuteNonQuery() > 0
             End Using
         End Using

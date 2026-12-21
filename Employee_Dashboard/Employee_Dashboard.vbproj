@@ -1,0 +1,56 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <RootNamespace>Employee_Dashboard</RootNamespace>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="bell.png" />
+    <None Remove="home.png" />
+    <None Remove="home_hover.png" />
+    <None Remove="lock.png" />
+    <None Remove="logout.png" />
+    <None Remove="pay.png" />
+    <None Remove="pay_hover.png" />
+    <None Remove="schedule.png" />
+    <None Remove="schedule_hover.png" />
+    <None Remove="user.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="bell.png" />
+    <Resource Include="home.png" />
+    <Resource Include="home_hover.png" />
+    <Resource Include="lock.png" />
+    <Resource Include="logout.png" />
+    <Resource Include="pay.png" />
+    <Resource Include="pay_hover.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Import Include="System.Windows" />
+    <Import Include="System.Windows.Controls" />
+    <Import Include="System.Windows.Data" />
+    <Import Include="System.Windows.Documents" />
+    <Import Include="System.Windows.Input" />
+    <Import Include="System.Windows.Media" />
+    <Import Include="System.Windows.Media.Imaging" />
+    <Import Include="System.Windows.Navigation" />
+    <Import Include="System.Windows.Shapes" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="schedule.png" />
+    <Resource Include="schedule_hover.png" />
+    <Resource Include="user.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="MySqlConnector" Version="3.0.0" />
+  </ItemGroup>
+
+</Project>

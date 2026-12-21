@@ -1,0 +1,359 @@
+﻿<Page x:Class="Schedule"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Employee_Dashboard"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1050"
+      Title="Schedule">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
+        <StackPanel Margin="0,0,0,30">
+
+            <!-- Header Banner with Navigation Tabs -->
+            <Border Background="White" CornerRadius="16" Padding="25,20" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" ShadowDepth="2" Opacity="0.05"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="Schedule &amp; Attendance Management" FontSize="24" FontWeight="Bold" Foreground="#FF1F2937"/>
+                        <TextBlock Text="Manage your assigned shift schedules, track daily attendance records, and apply for leaves." 
+                                   FontSize="13" Foreground="#FF6B7280" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <!-- Tab Buttons -->
+                    <Border Grid.Column="1" Background="#FFF3F4F6" CornerRadius="10" Padding="4" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="tabBtnSchedule" Content="Work Schedule" 
+                                    Padding="14,8" FontWeight="Bold" FontSize="13" 
+                                    Background="#FF9E156E" Foreground="White" BorderThickness="0" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                            <Button x:Name="tabBtnAttendance" Content="Attendance Records" 
+                                    Padding="14,8" FontWeight="SemiBold" FontSize="13" 
+                                    Background="Transparent" Foreground="#FF4B5563" BorderThickness="0" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                            <Button x:Name="tabBtnLeave" Content="Leave Request" 
+                                    Padding="14,8" FontWeight="SemiBold" FontSize="13" 
+                                    Background="Transparent" Foreground="#FF4B5563" BorderThickness="0" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- TAB 1: Work Schedule (Slide 7) -->
+            <StackPanel x:Name="pnlScheduleView" Visibility="Visible">
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.4*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Assigned Schedules List -->
+                    <Border Grid.Column="0" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Assigned Work Schedules" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
+
+                            <!-- Schedule Table Header -->
+                            <Grid Background="#FFF9FAFB" Height="34" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.8*"/>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="1.2*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Schedule Date" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="Shift Hours" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="Total Duration" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <ItemsControl x:Name="icSchedules">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.8*"/>
+                                                    <ColumnDefinition Width="2*"/>
+                                                    <ColumnDefinition Width="1.2*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding FormattedDate}" FontSize="13" FontWeight="SemiBold" Foreground="#FF1F2937" Margin="10,0" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding TimeDisplay}" FontSize="13" Foreground="#FF4B5563" Margin="10,0" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="2" Background="#EEF2FF" CornerRadius="6" Padding="6,2" HorizontalAlignment="Left" Margin="8,0">
+                                                    <TextBlock Text="Confirmed Shift" FontSize="11" FontWeight="Bold" Foreground="#FF4F46E5"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock x:Name="lblNoSchedules" Text="No work schedules assigned yet. You can register for an available schedule." 
+                                       Foreground="#FF9CA3AF" FontSize="13" Margin="10,25" HorizontalAlignment="Center" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Schedule Registration Card (Slide 7 Flowchart) -->
+                    <Border Grid.Column="2" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Register For Shift Schedule" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,4"/>
+                            <TextBlock Text="Select date and preferred available shift template." FontSize="12" Foreground="#FF6B7280" Margin="0,0,0,18"/>
+
+                            <StackPanel Margin="0,0,0,12">
+                                <TextBlock Text="Select Schedule Date" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
+                                <DatePicker x:Name="dpSchedDate" Padding="6" FontSize="13"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,18">
+                                <TextBlock Text="Available Shift Template" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="cbSchedTemplate" Padding="8" FontSize="13" DisplayMemberPath="DisplayString"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnRegisterSched" Content="Register For Schedule" 
+                                    Background="#FF9E156E" Foreground="White" 
+                                    FontWeight="Bold" FontSize="14" Padding="14,10" 
+                                    BorderThickness="0" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+
+            <!-- TAB 2: Attendance Records (Slide 8) -->
+            <StackPanel x:Name="pnlAttendanceView" Visibility="Collapsed">
+                <!-- Status counters -->
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="15" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="ON TIME" FontSize="11" FontWeight="Bold" Foreground="#FF10B981"/>
+                            <TextBlock x:Name="lblCountOnTime" Text="0" FontSize="20" FontWeight="Black" Foreground="#FF111827" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="White" CornerRadius="10" Padding="15" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="OVERTIME" FontSize="11" FontWeight="Bold" Foreground="#FF3B82F6"/>
+                            <TextBlock x:Name="lblCountOvertime" Text="0" FontSize="20" FontWeight="Black" Foreground="#FF111827" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="4" Background="White" CornerRadius="10" Padding="15" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="UNDERTIME" FontSize="11" FontWeight="Bold" Foreground="#FFF59E0B"/>
+                            <TextBlock x:Name="lblCountUndertime" Text="0" FontSize="20" FontWeight="Black" Foreground="#FF111827" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="6" Background="White" CornerRadius="10" Padding="15" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="TOTAL WORKED" FontSize="11" FontWeight="Bold" Foreground="#FF8B5CF6"/>
+                            <TextBlock x:Name="lblTotalAttendanceHours" Text="0.0 hrs" FontSize="20" FontWeight="Black" Foreground="#FF111827" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Full Attendance Table -->
+                <Border Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Attendance Records (Calculated with Schedule)" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
+
+                        <!-- Table Header -->
+                        <Grid Background="#FFF9FAFB" Height="34" Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.8*"/>
+                                <ColumnDefinition Width="1.2*"/>
+                                <ColumnDefinition Width="1.2*"/>
+                                <ColumnDefinition Width="1.2*"/>
+                                <ColumnDefinition Width="1.2*"/>
+                                <ColumnDefinition Width="1.4*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Date" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="Time In" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="Time Out" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="3" Text="Hours Logged" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="4" Text="Sched Hours" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="5" Text="Attendance Status" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <ItemsControl x:Name="icFullAttendance">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.8*"/>
+                                                <ColumnDefinition Width="1.2*"/>
+                                                <ColumnDefinition Width="1.2*"/>
+                                                <ColumnDefinition Width="1.2*"/>
+                                                <ColumnDefinition Width="1.2*"/>
+                                                <ColumnDefinition Width="1.4*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding FormattedDate}" FontSize="13" FontWeight="SemiBold" Foreground="#FF1F2937" Margin="10,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding TimeInDisplay}" FontSize="13" Foreground="#FF4B5563" Margin="10,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding TimeOutDisplay}" FontSize="13" Foreground="#FF4B5563" Margin="10,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding HoursDisplay}" FontSize="13" Foreground="#FF4B5563" Margin="10,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="4" Text="{Binding ScheduledHours, StringFormat={}{0:F0} hrs}" FontSize="13" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                                            <Border Grid.Column="5" Background="{Binding StatusBadgeColor}" CornerRadius="6" Padding="8,3" HorizontalAlignment="Left" Margin="8,0">
+                                                <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock x:Name="lblNoFullAttendance" Text="No attendance records recorded in system." 
+                                   Foreground="#FF9CA3AF" FontSize="13" Margin="10,25" HorizontalAlignment="Center" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- TAB 3: Leave Request (Slide 9) -->
+            <StackPanel x:Name="pnlLeaveView" Visibility="Collapsed">
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="1.5*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Leave Request Form (Slide 9 Flowchart) -->
+                    <Border Grid.Column="0" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Submit Leave Request" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,4"/>
+                            <TextBlock Text="Fill out your leave dates and reason for evaluation." FontSize="12" Foreground="#FF6B7280" Margin="0,0,0,18"/>
+
+                            <StackPanel Margin="0,0,0,12">
+                                <TextBlock Text="Leave Type" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="cbLeaveType" Padding="8" FontSize="13">
+                                    <ComboBoxItem Content="Paid" IsSelected="True"/>
+                                    <ComboBoxItem Content="Sick"/>
+                                    <ComboBoxItem Content="Unpaid"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Date From" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
+                                    <DatePicker x:Name="dpLeaveFrom" FontSize="12"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Date To" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
+                                    <DatePicker x:Name="dpLeaveTo" FontSize="12"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Margin="0,0,0,18">
+                                <TextBlock Text="Reason for Leave" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
+                                <TextBox x:Name="txtLeaveReason" Height="70" TextWrapping="Wrap" AcceptsReturn="True" Padding="8" FontSize="13"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnSubmitLeave" Content="Submit Leave Request" 
+                                    Background="#FF9E156E" Foreground="White" 
+                                    FontWeight="Bold" FontSize="14" Padding="14,10" 
+                                    BorderThickness="0" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Leave Request History Table -->
+                    <Border Grid.Column="2" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Submitted Leave Requests" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
+
+                            <!-- Table Header -->
+                            <Grid Background="#FFF9FAFB" Height="34" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="1.3*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Type" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="Inclusive Dates" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="Reason" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="Status" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="10,0" VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <ItemsControl x:Name="icLeaveRequests">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.2*"/>
+                                                    <ColumnDefinition Width="2*"/>
+                                                    <ColumnDefinition Width="2*"/>
+                                                    <ColumnDefinition Width="1.3*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding LeaveType}" FontSize="13" FontWeight="SemiBold" Foreground="#FF1F2937" Margin="10,0" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding DateRangeDisplay}" FontSize="13" Foreground="#FF4B5563" Margin="10,0" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding Reason}" FontSize="12" Foreground="#FF4B5563" Margin="10,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="3" Background="{Binding StatusBadgeColor}" CornerRadius="6" Padding="8,3" HorizontalAlignment="Left" Margin="8,0">
+                                                    <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock x:Name="lblNoLeaves" Text="No leave requests filed yet." 
+                                       Foreground="#FF9CA3AF" FontSize="13" Margin="10,25" HorizontalAlignment="Center" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

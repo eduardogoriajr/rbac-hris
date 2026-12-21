@@ -1,0 +1,111 @@
+<Page x:Class="AuditLogs"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="700" d:DesignWidth="1050"
+      Title="Users &amp; Audit Logs">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
+        <StackPanel Margin="0,0,0,30">
+
+            <!-- Header Banner -->
+            <Border Background="White" CornerRadius="16" Padding="25,20" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Users &amp; Security Audit Logs" FontSize="24" FontWeight="Bold" Foreground="#FF1F2937"/>
+                        <TextBlock Text="IT Admin console: manage RBAC role assignments and monitor append-only access events. Zero salary data exposed."
+                                   FontSize="13" Foreground="#FF6B7280" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Outcome Filter:" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="cbOutcomeFilter" Width="130" Padding="8,6" FontSize="13" SelectedIndex="0" Margin="0,0,10,0">
+                            <ComboBoxItem Content="ALL"/>
+                            <ComboBoxItem Content="ALLOWED"/>
+                            <ComboBoxItem Content="DENIED"/>
+                        </ComboBox>
+                        <Button x:Name="btnRefreshAudit" Content="Refresh" Padding="14,7" FontSize="13" FontWeight="Bold"
+                                Background="#FF9E156E" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Role Assignment Card (Zero Salary Columns) -->
+            <Border Background="White" CornerRadius="14" Padding="22" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="User Role Assignment (AssignRoles)" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
+
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Select Account" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="cbTargetUser" Padding="8,6" FontSize="13" DisplayMemberPath="Username"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Assign New Role" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="cbNewRole" Padding="8,6" FontSize="13" SelectedIndex="0">
+                                <ComboBoxItem Content="employee"/>
+                                <ComboBoxItem Content="manager"/>
+                                <ComboBoxItem Content="hr_payroll"/>
+                                <ComboBoxItem Content="it_admin"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Button x:Name="btnUpdateRole" Grid.Column="4" Content="Update Role" VerticalAlignment="Bottom"
+                                Padding="16,8" FontSize="13" FontWeight="Bold" Background="#FF9E156E" Foreground="White"
+                                BorderThickness="0" Cursor="Hand"/>
+                    </Grid>
+
+                    <DataGrid x:Name="dgUsers" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34"
+                              BorderBrush="#FFE5E7EB" BorderThickness="1" MaxHeight="220">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding EmployeeID}" Width="60"/>
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="140"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding FullName}" Width="180"/>
+                            <DataGridTextColumn Header="Department" Binding="{Binding DepartmentName}" Width="160"/>
+                            <DataGridTextColumn Header="Job Title" Binding="{Binding JobTitle}" Width="*"/>
+                            <DataGridTextColumn Header="Current Role" Binding="{Binding RoleDisplay}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Append-Only Audit Logs Grid -->
+            <Border Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Append-Only Security Audit Logs (Newest First)" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
+
+                    <DataGrid x:Name="dgAuditLogs" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34"
+                              BorderBrush="#FFE5E7EB" BorderThickness="1" MinHeight="260">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding LogId}" Width="55"/>
+                            <DataGridTextColumn Header="Timestamp (UTC)" Binding="{Binding TimestampUtc}" Width="195"/>
+                            <DataGridTextColumn Header="Actor ID" Binding="{Binding ActorUserId}" Width="70"/>
+                            <DataGridTextColumn Header="Actor Role" Binding="{Binding ActorRole}" Width="100"/>
+                            <DataGridTextColumn Header="Action" Binding="{Binding ActionType}" Width="130"/>
+                            <DataGridTextColumn Header="Target ID" Binding="{Binding TargetUserId}" Width="75"/>
+                            <DataGridTextColumn Header="Outcome" Binding="{Binding Outcome}" Width="85"/>
+                            <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,239 @@
+﻿<Page x:Class="Home"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Employee_Dashboard"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1050"
+      Title="Home">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="25">
+        <StackPanel Margin="0,0,0,30">
+
+            <!-- Welcome & Time In/Out Hero Banner -->
+            <Border Background="White" CornerRadius="16" Padding="25" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" ShadowDepth="2" Opacity="0.05"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Greetings -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock Text="Welcome back, " FontSize="26" FontWeight="SemiBold" Foreground="#FF1F2937"/>
+                            <TextBlock x:Name="lblGreetingName" Text="Employee" FontSize="26" FontWeight="Black" Foreground="#FF9E156E"/>
+                            <TextBlock Text="! 👋" FontSize="26"/>
+                        </StackPanel>
+                        <TextBlock x:Name="lblCurrentDate" Text="Monday, October 26, 2026" FontSize="14" Foreground="#FF6B7280" Margin="0,0,0,10"/>
+                        <TextBlock Text="Have a productive day! Check your tasks, shift status, and recent salary updates below." 
+                                   FontSize="13" Foreground="#FF9CA3AF"/>
+                    </StackPanel>
+
+                    <!-- Right: Live Clock & Clock-In/Clock-Out Control -->
+                    <Border Grid.Column="1" Background="#FFF9FAFB" CornerRadius="12" Padding="20,15" BorderBrush="#FFE5E7EB" BorderThickness="1" MinWidth="280">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock x:Name="lblLiveClock" Text="10:00:00 AM" FontSize="24" FontWeight="Black" Foreground="#FF111827" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="lblClockStatus" Text="Today's Status: Not Clocked In" FontSize="12" FontWeight="SemiBold" Foreground="#FF6B7280" HorizontalAlignment="Center" Margin="0,4,0,12"/>
+
+                            <Button x:Name="btnClockAction" Content="⏱ Time In (Clock In)" 
+                                    Background="#FF10B981" Foreground="White" 
+                                    FontWeight="Bold" FontSize="14" Padding="18,10" 
+                                    BorderThickness="0" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- 4 Metric Cards -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Card 1: Base Salary -->
+                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="18" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="MONTHLY BASE" FontSize="11" FontWeight="Bold" Foreground="#FF9CA3AF"/>
+                        <TextBlock x:Name="lblStatBaseSalary" Text="₱0.00" FontSize="22" FontWeight="Black" Foreground="#FF9E156E" Margin="0,4,0,2"/>
+                        <TextBlock x:Name="lblStatJobTitle" Text="Position" FontSize="12" Foreground="#FF4B5563"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 2: Total Hours Worked -->
+                <Border Grid.Column="2" Background="White" CornerRadius="12" Padding="18" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="HOURS LOGGED" FontSize="11" FontWeight="Bold" Foreground="#FF9CA3AF"/>
+                        <TextBlock x:Name="lblStatHours" Text="0.0 hrs" FontSize="22" FontWeight="Black" Foreground="#FF3B82F6" Margin="0,4,0,2"/>
+                        <TextBlock x:Name="lblStatJobLevel" Text="Fixed Shift" FontSize="12" Foreground="#FF4B5563"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 3: Performance -->
+                <Border Grid.Column="4" Background="White" CornerRadius="12" Padding="18" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="PERFORMANCE" FontSize="11" FontWeight="Bold" Foreground="#FF9CA3AF"/>
+                        <TextBlock x:Name="lblStatRating" Text="★ 5.0 / 5" FontSize="22" FontWeight="Black" Foreground="#FFF59E0B" Margin="0,4,0,2"/>
+                        <TextBlock Text="Latest Evaluation" FontSize="12" Foreground="#FF4B5563"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 4: Next Shift -->
+                <Border Grid.Column="6" Background="White" CornerRadius="12" Padding="18" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="ASSIGNED SHIFT" FontSize="11" FontWeight="Bold" Foreground="#FF9CA3AF"/>
+                        <TextBlock x:Name="lblStatNextShift" Text="08:00 AM" FontSize="22" FontWeight="Black" Foreground="#FF10B981" Margin="0,4,0,2"/>
+                        <TextBlock x:Name="lblStatShiftHours" Text="8 hours scheduled" FontSize="12" Foreground="#FF4B5563"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 2 Column Lower Section -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.3*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Column: Recent Attendance Table -->
+                <Border Grid.Column="0" Background="White" CornerRadius="14" Padding="20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="Recent Attendance Records" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" VerticalAlignment="Center"/>
+                            <Button x:Name="btnViewAllAttendance" Content="View Full Records →" 
+                                    HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" 
+                                    Foreground="#FF9E156E" FontWeight="SemiBold" Cursor="Hand"/>
+                        </Grid>
+
+                        <!-- Header Row -->
+                        <Grid Background="#FFF9FAFB" Margin="0,0,0,8" Height="32">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.5*"/>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1.1*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Date" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="8,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="Time In" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="8,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="Time Out" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="8,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="3" Text="Total" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="8,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="4" Text="Status" FontWeight="SemiBold" FontSize="12" Foreground="#FF6B7280" Margin="8,0" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Items List -->
+                        <ItemsControl x:Name="icRecentAttendance">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.5*"/>
+                                                <ColumnDefinition Width="1*"/>
+                                                <ColumnDefinition Width="1*"/>
+                                                <ColumnDefinition Width="1*"/>
+                                                <ColumnDefinition Width="1.1*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding FormattedDate}" FontSize="12" FontWeight="Medium" Foreground="#FF1F2937" Margin="8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding TimeInDisplay}" FontSize="12" Foreground="#FF4B5563" Margin="8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding TimeOutDisplay}" FontSize="12" Foreground="#FF4B5563" Margin="8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding HoursDisplay}" FontSize="12" Foreground="#FF4B5563" Margin="8,0" VerticalAlignment="Center"/>
+                                            <Border Grid.Column="4" Background="{Binding StatusBadgeColor}" CornerRadius="6" Padding="6,2" HorizontalAlignment="Left" Margin="6,0">
+                                                <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock x:Name="lblNoAttendance" Text="No attendance records recorded yet." 
+                                   Foreground="#FF9CA3AF" FontSize="13" Margin="10,20" 
+                                   HorizontalAlignment="Center" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Right Column: Quick Schedules & Notifications -->
+                <StackPanel Grid.Column="2">
+                    <!-- Schedule Snapshot Card -->
+                    <Border Background="White" CornerRadius="14" Padding="18" BorderBrush="#FFE5E7EB" BorderThickness="1" Margin="0,0,0,15">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,10">
+                                <TextBlock Text="Upcoming Schedule" FontSize="15" FontWeight="Bold" Foreground="#FF1F2937" VerticalAlignment="Center"/>
+                                <Button x:Name="btnViewSchedule" Content="Manage →" 
+                                        HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" 
+                                        Foreground="#FF9E156E" FontWeight="SemiBold" Cursor="Hand"/>
+                            </Grid>
+
+                            <ItemsControl x:Name="icHomeSchedules">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#FFF9FAFB" CornerRadius="8" Padding="10,8" Margin="0,0,0,6">
+                                            <Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding FormattedDate}" FontSize="12" FontWeight="SemiBold" Foreground="#FF1F2937"/>
+                                                    <TextBlock Text="{Binding TimeDisplay}" FontSize="11" Foreground="#FF6B7280"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock x:Name="lblNoHomeSchedules" Text="No scheduled shifts registered." 
+                                       Foreground="#FF9CA3AF" FontSize="12" Margin="5,10" 
+                                       HorizontalAlignment="Center" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Latest Alerts Card -->
+                    <Border Background="White" CornerRadius="14" Padding="18" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,10">
+                                <TextBlock Text="System Notifications" FontSize="15" FontWeight="Bold" Foreground="#FF1F2937" VerticalAlignment="Center"/>
+                                <Button x:Name="btnViewNotifs" Content="View All →" 
+                                        HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" 
+                                        Foreground="#FF9E156E" FontWeight="SemiBold" Cursor="Hand"/>
+                            </Grid>
+
+                            <ItemsControl x:Name="icHomeNotifs">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,6">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Message}" FontSize="12" Foreground="#FF374151" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding FormattedDate}" FontSize="10" Foreground="#FF9CA3AF" Margin="0,2,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock x:Name="lblNoHomeNotifs" Text="No notifications at this time." 
+                                       Foreground="#FF9CA3AF" FontSize="12" Margin="5,10" 
+                                       HorizontalAlignment="Center" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -19,7 +19,7 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="Payroll Administration (HR / Payroll)" FontSize="24" FontWeight="Bold" Foreground="#FF1F2937"/>
-                        <TextBlock Text="Manage base salaries and statutory deductions (SSS, PhilHealth, Pag-IBIG). Every view and update is recorded in audit_logs without raw amounts."
+                        <TextBlock Text="Manage base salaries and statutory deductions (SSS, PhilHealth, Pag-IBIG)."
                                    FontSize="13" Foreground="#FF6B7280" Margin="0,4,0,0"/>
                     </StackPanel>
                     <Button x:Name="btnRefreshPayroll" Grid.Column="1" Content="Refresh" Padding="14,7" FontSize="13" FontWeight="Bold"

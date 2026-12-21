@@ -63,7 +63,7 @@
                 </Grid>
             </Border>
 
-            <!-- TAB 1: Work Schedule (Slide 7) -->
+            <!-- TAB 1: Work Schedule -->
             <StackPanel x:Name="pnlScheduleView" Visibility="Visible">
                 <Grid Margin="0,0,0,15">
                     <Grid.ColumnDefinitions>
@@ -115,7 +115,7 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Schedule Registration Card (Slide 7 Flowchart) -->
+                    <!-- Schedule Registration Card -->
                     <Border Grid.Column="2" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1" VerticalAlignment="Top">
                         <StackPanel>
                             <TextBlock Text="Register For Shift Schedule" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,4"/>
@@ -146,7 +146,7 @@
                 </Grid>
             </StackPanel>
 
-            <!-- TAB 2: Attendance Records (Slide 8) -->
+            <!-- TAB 2: Attendance Records -->
             <StackPanel x:Name="pnlAttendanceView" Visibility="Collapsed">
                 <!-- Status counters -->
                 <Grid Margin="0,0,0,15">
@@ -245,7 +245,7 @@
                 </Border>
             </StackPanel>
 
-            <!-- TAB 3: Leave Request (Slide 9) -->
+            <!-- TAB 3: Leave Request -->
             <StackPanel x:Name="pnlLeaveView" Visibility="Collapsed">
                 <Grid Margin="0,0,0,15">
                     <Grid.ColumnDefinitions>
@@ -254,7 +254,7 @@
                         <ColumnDefinition Width="1.5*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- Leave Request Form (Slide 9 Flowchart) -->
+                    <!-- Leave Request Form -->
                     <Border Grid.Column="0" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1" VerticalAlignment="Top">
                         <StackPanel>
                             <TextBlock Text="Submit Leave Request" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,4"/>

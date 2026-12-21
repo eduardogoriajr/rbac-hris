@@ -121,7 +121,6 @@
     End Sub
 
     Private Sub btnDiscard_Click(sender As Object, e As RoutedEventArgs) Handles btnDiscard.Click
-        ' Flowchart Slide 5: Changes discarded
         txtFirstName.Text = _origFirstName
         txtLastName.Text = _origLastName
         txtEmail.Text = _origEmail
@@ -131,7 +130,6 @@
     End Sub
 
     Private Sub btnConfirmSave_Click(sender As Object, e As RoutedEventArgs) Handles btnConfirmSave.Click
-        ' Flowchart Slide 5: Confirm changes?
         Dim fn As String = txtFirstName.Text.Trim()
         Dim ln As String = txtLastName.Text.Trim()
         Dim em As String = txtEmail.Text.Trim()
@@ -178,7 +176,6 @@
                 MessageBox.Show("Error updating profile: " & ex.Message, "Database Error", MessageBoxButton.OK, MessageBoxImage.Error)
             End Try
         Else
-            ' Flowchart Slide 5: Changes discarded
             txtFirstName.Text = _origFirstName
             txtLastName.Text = _origLastName
             txtEmail.Text = _origEmail

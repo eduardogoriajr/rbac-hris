@@ -19,7 +19,7 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="Users &amp; Security Audit Logs" FontSize="24" FontWeight="Bold" Foreground="#FF1F2937"/>
-                        <TextBlock Text="IT Admin console: manage RBAC role assignments and monitor append-only access events. Zero salary data exposed."
+                        <TextBlock Text="Manage role assignments and review access logs."
                                    FontSize="13" Foreground="#FF6B7280" Margin="0,4,0,0"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">

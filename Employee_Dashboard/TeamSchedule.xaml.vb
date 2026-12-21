@@ -13,7 +13,7 @@ Public Class TeamSchedule
     Private Sub TeamSchedule_Loaded(sender As Object, e As RoutedEventArgs) Handles MyBase.Loaded
         dpShiftDate.SelectedDate = DateTime.Today.AddDays(1)
         If UserSession.CurrentEmployee IsNot Nothing Then
-            lblDeptScope.Text = $"Scoped strictly to {UserSession.CurrentEmployee.DepartmentName} (Department #{UserSession.CurrentDepartmentId}). Zero salary data exposed."
+            lblDeptScope.Text = $"{UserSession.CurrentEmployee.DepartmentName} (Department #{UserSession.CurrentDepartmentId})"
         End If
         LoadTeamData()
     End Sub

@@ -8,14 +8,12 @@ Public Class UserSession
     Public Shared Property CurrentDepartmentId As Integer = 0
     Public Shared Property Permissions As New HashSet(Of Permission)()
 
-    ' Backward-compatible string view of the active role
     Public Shared ReadOnly Property Role As String
         Get
             Return ToDbRoleString(CurrentRole)
         End Get
     End Property
 
-    ' Centralized Role-to-Permission mapping (Least Privilege & Separation of Duties)
     Private Shared ReadOnly RolePermissions As New Dictionary(Of UserRole, Permission())() From {
         {UserRole.Employee, {
             Permission.ReadOwnProfile,
@@ -64,9 +62,6 @@ Public Class UserSession
         End Get
     End Property
 
-    ''' <summary>
-    ''' Initializes the authenticated session and populates capability permissions for the role.
-    ''' </summary>
     Public Shared Sub Initialize(emp As Employee, username As String)
         Clear()
         If emp Is Nothing Then Return
@@ -85,9 +80,6 @@ Public Class UserSession
         End If
     End Sub
 
-    ''' <summary>
-    ''' Safely parses a database role string to UserRole. Defaults to lowest privilege (Employee).
-    ''' </summary>
     Public Shared Function ParseRole(roleValue As String) As UserRole
         If String.IsNullOrWhiteSpace(roleValue) Then Return UserRole.Employee
 
@@ -103,9 +95,6 @@ Public Class UserSession
         End Select
     End Function
 
-    ''' <summary>
-    ''' Converts a UserRole enum value to its canonical database string representation.
-    ''' </summary>
     Public Shared Function ToDbRoleString(userRole As UserRole) As String
         Select Case userRole
             Case UserRole.Manager

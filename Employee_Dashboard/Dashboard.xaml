@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Employee_Dashboard"
         mc:Ignorable="d"
-        Title="Employee Dashboard Portal" Height="780" Width="1360" WindowStartupLocation="CenterScreen" MinWidth="1280" MinHeight="720">
+        Title="RBAC HRIS Portal" Height="780" Width="1360" WindowStartupLocation="CenterScreen" MinWidth="1280" MinHeight="720">
     <Window.Resources>
         <Color x:Key="BGHover">#FFC8C8C8</Color>
         <Color x:Key="NavHover">#FFE072AF</Color>

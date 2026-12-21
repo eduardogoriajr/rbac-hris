@@ -302,7 +302,6 @@ Public Class AuditLogEntry
     End Sub
 End Class
 
-' DTO for IT Admin user role assignment (zero salary fields)
 Public Class UserRoleRecord
     Public Property EmployeeID As Integer
     Public Property Username As String = ""
@@ -318,7 +317,6 @@ Public Class UserRoleRecord
     End Property
 End Class
 
-' DTO for Manager team roster (zero salary fields)
 Public Class TeamMemberRow
     Public Property EmployeeID As Integer
     Public Property FullName As String = ""
@@ -333,7 +331,6 @@ Public Class TeamMemberRow
     End Property
 End Class
 
-' DTO for Manager team leave request review
 Public Class TeamLeaveRequestRow
     Public Property LeaveID As Integer
     Public Property EmployeeID As Integer
@@ -351,7 +348,6 @@ Public Class TeamLeaveRequestRow
     End Property
 End Class
 
-' DTO for HR/Payroll administration
 Public Class PayrollAdminRow
     Public Property EmployeeID As Integer
     Public Property JobRoleID As Integer

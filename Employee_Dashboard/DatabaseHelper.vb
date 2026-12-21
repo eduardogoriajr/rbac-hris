@@ -42,9 +42,6 @@ Public Class DatabaseHelper
         Return New MySqlConnection(ConnectionString)
     End Function
 
-    ''' <summary>
-    ''' Ensures the append-only audit_logs table exists.
-    ''' </summary>
     Public Shared Sub EnsureAuditLogsTable()
         Try
             Using conn = GetConnection()
@@ -73,10 +70,6 @@ Public Class DatabaseHelper
         End Try
     End Sub
 
-    ''' <summary>
-    ''' Append-only audit log writer. Never store raw salary amounts, passwords, or connection strings in details.
-    ''' No UPDATE or DELETE methods are exposed for audit_logs.
-    ''' </summary>
     Public Shared Sub LogAuditEvent(actionType As String,
                                     targetUserId As Integer?,
                                     outcome As String,
@@ -116,10 +109,6 @@ Public Class DatabaseHelper
         End Try
     End Sub
 
-    ''' <summary>
-    ''' Reads audit log entries (read-only DTOs) with optional outcome filter (ALL, ALLOWED, DENIED).
-    ''' Requires Permission.ReadAuditLogs.
-    ''' </summary>
     Public Shared Function GetAuditLogs(Optional limit As Integer = 100, Optional outcomeFilter As String = "ALL") As List(Of AuditLogEntry)
         If Not UserSession.HasPermission(Permission.ReadAuditLogs) Then
             LogAuditEvent("DENIED_ACCESS", Nothing, "DENIED", "Attempted to read audit logs without ReadAuditLogs permission")
@@ -169,9 +158,6 @@ Public Class DatabaseHelper
         Return list
     End Function
 
-    ''' <summary>
-    ''' Returns all user accounts and roles for IT Admin management. Zero salary columns selected.
-    ''' </summary>
     Public Shared Function GetAllUserRoles() As List(Of UserRoleRecord)
         If Not UserSession.HasPermission(Permission.ManageUsers) AndAlso Not UserSession.HasPermission(Permission.AssignRoles) Then
             LogAuditEvent("DENIED_ACCESS", Nothing, "DENIED", "Blocked user role directory read without ManageUsers/AssignRoles")
@@ -394,9 +380,6 @@ Public Class DatabaseHelper
         End Using
     End Function
 
-    ''' <summary>
-    ''' Updates a user's RBAC role. Requires Permission.AssignRoles.
-    ''' </summary>
     Public Shared Function UpdateUserRole(targetUserId As Integer, newRole As UserRole) As Boolean
         If Not UserSession.HasPermission(Permission.AssignRoles) Then
             LogAuditEvent("DENIED_ACCESS", targetUserId, "DENIED", $"Blocked role update attempt for employee #{targetUserId}")
@@ -577,10 +560,6 @@ Public Class DatabaseHelper
         Return list
     End Function
 
-    ''' <summary>
-    ''' Returns employees in a department for Manager roster. Zero salary columns selected.
-    ''' Requires Permission.ReadTeamSchedules AND same department scope.
-    ''' </summary>
     Public Shared Function GetDepartmentEmployees(deptId As Integer) As List(Of TeamMemberRow)
         If Not UserSession.HasPermission(Permission.ReadTeamSchedules) OrElse Not UserSession.IsSameDepartment(deptId) Then
             LogAuditEvent("DENIED_ACCESS", Nothing, "DENIED", $"Blocked department roster read for department #{deptId}")
@@ -614,9 +593,6 @@ Public Class DatabaseHelper
         Return list
     End Function
 
-    ''' <summary>
-    ''' Returns leave requests for a department. Requires Permission.ApproveLeaveRequests AND same department scope.
-    ''' </summary>
     Public Shared Function GetTeamLeaveRequests(deptId As Integer) As List(Of TeamLeaveRequestRow)
         If Not UserSession.HasPermission(Permission.ApproveLeaveRequests) OrElse Not UserSession.IsSameDepartment(deptId) Then
             LogAuditEvent("DENIED_ACCESS", Nothing, "DENIED", $"Blocked team leave read for department #{deptId}")
@@ -653,9 +629,6 @@ Public Class DatabaseHelper
         Return list
     End Function
 
-    ''' <summary>
-    ''' Approves or rejects a leave request within the manager's department.
-    ''' </summary>
     Public Shared Function DecideLeaveRequest(leaveId As Integer, approve As Boolean) As Boolean
         If Not UserSession.HasPermission(Permission.ApproveLeaveRequests) Then
             LogAuditEvent("DENIED_ACCESS", Nothing, "DENIED", $"Blocked leave decision #{leaveId} without ApproveLeaveRequests")
@@ -701,10 +674,6 @@ Public Class DatabaseHelper
         End Using
     End Function
 
-    ''' <summary>
-    ''' Reads payroll admin rows for HR/Payroll Officer. Requires Permission.ReadAllPayroll.
-    ''' Logs VIEW_SALARY without raw amounts.
-    ''' </summary>
     Public Shared Function GetPayrollAdminList() As List(Of PayrollAdminRow)
         If Not UserSession.HasPermission(Permission.ReadAllPayroll) Then
             LogAuditEvent("DENIED_ACCESS", Nothing, "DENIED", "Blocked payroll admin directory read without ReadAllPayroll")
@@ -745,10 +714,6 @@ Public Class DatabaseHelper
         Return list
     End Function
 
-    ''' <summary>
-    ''' Updates an employee's job base salary and statutory deductions. Requires Permission.ManageSalaries.
-    ''' Never records raw salary values in audit_logs.
-    ''' </summary>
     Public Shared Function UpdateEmployeePayroll(targetEmployeeId As Integer,
                                                  jobRoleId As Integer,
                                                  baseSalary As Double,
@@ -806,9 +771,6 @@ Public Class DatabaseHelper
         Return True
     End Function
 
-    ''' <summary>
-    ''' Reads schedules for a department. Requires Permission.ReadTeamSchedules AND same department scope.
-    ''' </summary>
     Public Shared Function GetTeamSchedules(deptId As Integer) As List(Of ScheduleItem)
         If Not UserSession.HasPermission(Permission.ReadTeamSchedules) OrElse Not UserSession.IsSameDepartment(deptId) Then
             LogAuditEvent("DENIED_ACCESS", Nothing, "DENIED", $"Blocked team schedule read for department #{deptId}")
@@ -842,10 +804,6 @@ Public Class DatabaseHelper
         Return list
     End Function
 
-    ''' <summary>
-    ''' Assigns or updates a shift for an employee within the manager's own department.
-    ''' Requires Permission.AssignTeamShifts AND same department scope.
-    ''' </summary>
     Public Shared Function AssignShift(targetEmployeeId As Integer, schedDate As Date, schedTime As TimeSpan, hours As Integer) As Boolean
         If Not UserSession.HasPermission(Permission.AssignTeamShifts) Then
             LogAuditEvent("DENIED_ACCESS", targetEmployeeId, "DENIED", $"Blocked shift assignment without AssignTeamShifts for employee #{targetEmployeeId}")
@@ -991,11 +949,6 @@ Public Class DatabaseHelper
         Return list
     End Function
 
-    ''' <summary>
-    ''' Guarded payroll query.
-    ''' Allowed only if targetEmployeeId = CurrentUserId (with ReadOwnPayroll) OR caller has ReadAllPayroll.
-    ''' Always logs ALLOWED (VIEW_SALARY) or DENIED (DENIED_ACCESS) without storing raw salary figures.
-    ''' </summary>
     Public Shared Function GetPayrollByEmployee(targetEmployeeId As Integer) As PayrollBreakdown
         If Not CanReadSalaryFor(targetEmployeeId) Then
             LogAuditEvent("DENIED_ACCESS", targetEmployeeId, "DENIED", $"Blocked payroll read for employee #{targetEmployeeId}")
@@ -1110,17 +1063,10 @@ Public Class DatabaseHelper
         Return pb
     End Function
 
-    ''' <summary>
-    ''' Backward-compatible wrapper that enforces the same RBAC guard and audit logging.
-    ''' </summary>
     Public Shared Function GetPayrollData(employeeId As Integer) As PayrollBreakdown
         Return GetPayrollByEmployee(employeeId)
     End Function
 
-    ''' <summary>
-    ''' Guarded salary update. Requires Permission.ManageSalaries.
-    ''' Never records the raw salary value in audit_logs.
-    ''' </summary>
     Public Shared Function UpdateJobBaseSalary(jobRoleId As Integer, newBaseSalary As Double, Optional targetEmployeeId As Integer? = Nothing) As Boolean
         If Not UserSession.HasPermission(Permission.ManageSalaries) Then
             LogAuditEvent("DENIED_ACCESS", targetEmployeeId, "DENIED", $"Blocked salary update attempt for job role #{jobRoleId}")

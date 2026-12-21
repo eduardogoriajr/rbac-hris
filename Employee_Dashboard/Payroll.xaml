@@ -1,240 +1,206 @@
 ﻿<Page x:Class="Payroll"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:Employee_Dashboard"
-      mc:Ignorable="d" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
       d:DesignHeight="700" d:DesignWidth="1050"
-      Title="Payroll">
+      Title="My Payroll">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
-        <StackPanel Margin="0,0,0,30">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <StackPanel Margin="0,0,0,24">
 
-            <!-- Title & Payslip Header -->
-            <Border Background="White" CornerRadius="16" Padding="25" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
-                <Border.Effect>
-                    <DropShadowEffect BlurRadius="15" ShadowDepth="2" Opacity="0.05"/>
-                </Border.Effect>
+            <!-- Header with Pay Period Selector & Printable Payslip -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-
                     <StackPanel Grid.Column="0">
-                        <TextBlock Text="Payroll &amp; Salary Breakdown" FontSize="24" FontWeight="Bold" Foreground="#FF1F2937"/>
-                        <TextBlock x:Name="lblPayPeriod" Text="Payroll Period: Current Monthly Cycle" FontSize="14" Foreground="#FF6B7280" Margin="0,4,0,0"/>
-                        <TextBlock Text="Automated salary calculation considering job role base pay, attendance, benefits, and deductions." 
-                                   FontSize="12" Foreground="#FF9CA3AF" Margin="0,4,0,0"/>
+                        <TextBlock Text="Payroll Breakdown" FontSize="17" FontWeight="SemiBold" Foreground="#0F172A"/>
+                        <TextBlock x:Name="lblPayPeriod" Text="Payroll Period: Current Cycle" FontSize="12" Foreground="#64748B" Margin="0,2,0,0"/>
                     </StackPanel>
-
-                    <Button x:Name="btnPrintPayslip" Grid.Column="1" Content="📄 View Payslip Summary" 
-                            Background="#FF9E156E" Foreground="White" 
-                            FontWeight="Bold" FontSize="13" Padding="18,10" 
-                            BorderThickness="0" Cursor="Hand" VerticalAlignment="Center">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="8"/>
-                            </Style>
-                        </Button.Resources>
-                    </Button>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ComboBox x:Name="cbPayPeriod" Style="{StaticResource EnterpriseComboBox}"
+                                  DisplayMemberPath="PeriodLabel" Width="250" Margin="0,0,10,0"/>
+                        <Button x:Name="btnPrintPayslip" Content="Print / Save PDF Payslip"
+                                Style="{StaticResource PrimaryButton}"/>
+                    </StackPanel>
                 </Grid>
             </Border>
 
-            <!-- 3 Executive KPI Cards -->
-            <Grid Margin="0,0,0,20">
+            <!-- 3 Summary KPIs -->
+            <Grid Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="12"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="15"/>
-                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="1.15*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Gross Earnings -->
-                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <Border Grid.Column="0" Style="{StaticResource KpiCardBorder}">
                     <StackPanel>
-                        <TextBlock Text="TOTAL GROSS EARNINGS" FontSize="11" FontWeight="Bold" Foreground="#FF9CA3AF"/>
-                        <TextBlock x:Name="lblKpiGross" Text="₱0.00" FontSize="26" FontWeight="Black" Foreground="#FF10B981" Margin="0,6,0,2"/>
-                        <TextBlock Text="Base salary + all incentives" FontSize="12" Foreground="#FF6B7280"/>
+                        <TextBlock Text="GROSS EARNINGS" Style="{StaticResource KpiLabel}"/>
+                        <TextBlock x:Name="lblKpiGross" Text="₱0.00" Style="{StaticResource KpiValue}"/>
+                        <TextBlock Text="Base pay and adjustments" FontSize="11" Foreground="#64748B"/>
                     </StackPanel>
                 </Border>
 
-                <!-- Total Deductions -->
-                <Border Grid.Column="2" Background="White" CornerRadius="12" Padding="20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <Border Grid.Column="2" Style="{StaticResource KpiCardBorder}">
                     <StackPanel>
-                        <TextBlock Text="TOTAL DEDUCTIONS" FontSize="11" FontWeight="Bold" Foreground="#FF9CA3AF"/>
-                        <TextBlock x:Name="lblKpiDeductions" Text="₱0.00" FontSize="26" FontWeight="Black" Foreground="#FFEF4444" Margin="0,6,0,2"/>
-                        <TextBlock Text="Tax, benefits &amp; attendance" FontSize="12" Foreground="#FF6B7280"/>
+                        <TextBlock Text="TOTAL DEDUCTIONS" Style="{StaticResource KpiLabel}"/>
+                        <TextBlock x:Name="lblKpiDeductions" Text="₱0.00" Style="{StaticResource KpiValue}" Foreground="#991B1B"/>
+                        <TextBlock Text="Statutory, tax, and undertime" FontSize="11" Foreground="#64748B"/>
                     </StackPanel>
                 </Border>
 
-                <!-- Net Take-Home Pay -->
-                <Border Grid.Column="4" Background="#FF9E156E" CornerRadius="12" Padding="20">
+                <Border Grid.Column="4" Style="{StaticResource KpiCardBorder}" Background="#EFF6FF" BorderBrush="#BFDBFE">
                     <StackPanel>
-                        <TextBlock Text="NET TAKE-HOME PAY" FontSize="11" FontWeight="Bold" Foreground="#FFFFA6E6"/>
-                        <TextBlock x:Name="lblKpiNet" Text="₱0.00" FontSize="28" FontWeight="Black" Foreground="White" Margin="0,6,0,2"/>
-                        <TextBlock Text="Disbursed to linked bank account" FontSize="12" Foreground="#FFF3F4F6"/>
+                        <TextBlock Text="NET TAKE-HOME PAY" Style="{StaticResource KpiLabel}" Foreground="#1D4ED8"/>
+                        <TextBlock x:Name="lblKpiNet" Text="₱0.00" Style="{StaticResource KpiValue}" Foreground="#1D4ED8"/>
+                        <TextBlock Text="Estimated net payout" FontSize="11" Foreground="#475569"/>
                     </StackPanel>
                 </Border>
             </Grid>
 
-            <!-- 2-Column Detailed Salary Breakdown (Flowchart Slide 6 & Site Map Slide 3) -->
+            <!-- 2-Column Itemized Breakdown -->
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="16"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Left Column: Earnings & Incentives -->
-                <Border Grid.Column="0" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}">
                     <StackPanel>
-                        <Grid Margin="0,0,0,15">
-                            <TextBlock Text="Salary &amp; Incentives" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937"/>
-                            <Border Background="#ECFDF5" CornerRadius="6" Padding="6,2" HorizontalAlignment="Right">
-                                <TextBlock Text="EARNINGS" FontSize="10" FontWeight="Bold" Foreground="#FF059669"/>
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="Earnings" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                            <Border Background="#ECFDF5" CornerRadius="4" Padding="6,2" HorizontalAlignment="Right">
+                                <TextBlock Text="CREDIT" FontSize="9" FontWeight="Bold" Foreground="#065F46"/>
                             </Border>
                         </Grid>
 
-                        <!-- Basic Salary -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="Basic Salary" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock x:Name="lblRoleTitle" Text="Role-based Base Salary" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="Basic Salary" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock x:Name="lblRoleTitle" Text="Role base rate" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblBaseSalary" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FF111827" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblBaseSalary" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#0F172A" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- Overtime Pay -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="Overtime Pay" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock x:Name="lblOtHours" Text="0.0 Overtime hours @ 125%" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="Overtime Pay" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock x:Name="lblOtHours" Text="0.0 hrs @ 125%" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblOtPay" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FF111827" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblOtPay" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#0F172A" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- Paid / Sick Leave Pay -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="Paid / Sick Leave Allowance" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock Text="Approved leave credits compensation" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="Paid Leave Credit" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock Text="Approved paid leave" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblLeavePay" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FF111827" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblLeavePay" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#0F172A" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- 13th Month Pay -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="13th Month Accrual" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock Text="1/12th of annual basic compensation" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="13th Month Accrual" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock Text="1/12th monthly accrual" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblThirteenthMonth" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FF111827" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblThirteenthMonth" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#0F172A" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- Holiday Pay -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="Holiday Pay Incentive" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock Text="Company special holiday credit" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="Holiday Pay" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock Text="Holiday credit" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblHolidayPay" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FF111827" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblHolidayPay" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#0F172A" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- Attendance Total (Site Map Slide 3) -->
-                        <Border Background="#FFF9FAFB" CornerRadius="8" Padding="12" Margin="0,15,0,0">
-                            <Grid>
-                                <StackPanel>
-                                    <TextBlock Text="Attendance Summary" FontSize="12" FontWeight="Bold" Foreground="#FF4B5563"/>
-                                    <TextBlock x:Name="lblJobTypeAndTotalTime" Text="Job Type: Fixed • Total Time: 0.0 hrs" FontSize="11" Foreground="#FF6B7280" Margin="0,2,0,0"/>
-                                </StackPanel>
-                            </Grid>
+                        <Border Background="#F8FAFC" CornerRadius="5" Padding="10,8" Margin="0,12,0,0">
+                            <TextBlock x:Name="lblJobTypeAndTotalTime" Text="Job Type: Fixed · Total Logged Hours: 0.0 hrs"
+                                       FontSize="11" Foreground="#475569"/>
                         </Border>
                     </StackPanel>
                 </Border>
 
-                <!-- Right Column: Deductions -->
-                <Border Grid.Column="2" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}">
                     <StackPanel>
-                        <Grid Margin="0,0,0,15">
-                            <TextBlock Text="Deductions &amp; Benefits" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937"/>
-                            <Border Background="#FEF2F2" CornerRadius="6" Padding="6,2" HorizontalAlignment="Right">
-                                <TextBlock Text="DEDUCTIONS" FontSize="10" FontWeight="Bold" Foreground="#FFDC2626"/>
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="Deductions" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                            <Border Background="#FEF2F2" CornerRadius="4" Padding="6,2" HorizontalAlignment="Right">
+                                <TextBlock Text="DEBIT" FontSize="9" FontWeight="Bold" Foreground="#991B1B"/>
                             </Border>
                         </Grid>
 
-                        <!-- Tardiness / Absences -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="Tardiness / Undertime Deductions" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock Text="Computed based on actual clocked hours" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="Tardiness / Undertime" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock Text="Based on logged hours" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblTardiness" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FFDC2626" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblTardiness" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#991B1B" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- Withholding Tax -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="Withholding Income Tax" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock Text="Graduated tax table rate" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="Withholding Tax" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock Text="TRAIN law schedule" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblTax" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FFDC2626" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblTax" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#991B1B" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- SSS -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="SSS Contribution" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock Text="Social Security System benefit" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="SSS Contribution" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock Text="Social Security System" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblSSS" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FFDC2626" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblSSS" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#991B1B" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- PhilHealth -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="PhilHealth Contribution" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock Text="Philippine Health Insurance Corp" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="PhilHealth Contribution" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock Text="Health insurance" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblPhilHealth" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FFDC2626" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblPhilHealth" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#991B1B" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- PAG-IBIG -->
-                        <Border BorderBrush="#FFF3F4F6" BorderThickness="0,0,0,1" Padding="0,10">
+                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,8">
                             <Grid>
                                 <StackPanel>
-                                    <TextBlock Text="PAG-IBIG (HDMF) Fund" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151"/>
-                                    <TextBlock Text="Home Development Mutual Fund" FontSize="11" Foreground="#FF9CA3AF"/>
+                                    <TextBlock Text="Pag-IBIG (HDMF)" FontSize="12" FontWeight="Medium" Foreground="#0F172A"/>
+                                    <TextBlock Text="Mutual fund contribution" FontSize="11" Foreground="#64748B"/>
                                 </StackPanel>
-                                <TextBlock x:Name="lblPagIbig" Text="₱0.00" FontSize="14" FontWeight="Bold" Foreground="#FFDC2626" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblPagIbig" Text="₱0.00" FontSize="13" FontWeight="SemiBold" Foreground="#991B1B" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
-                        <!-- Deductions Total Note -->
-                        <Border Background="#FFF9FAFB" CornerRadius="8" Padding="12" Margin="0,15,0,0">
-                            <Grid>
-                                <TextBlock Text="All deductions comply with statutory benefits regulations." FontSize="11" Foreground="#FF6B7280"/>
-                            </Grid>
+                        <Border Background="#F8FAFC" CornerRadius="5" Padding="10,8" Margin="0,12,0,0">
+                            <TextBlock Text="Access to this breakdown is recorded in the security audit log."
+                                       FontSize="11" Foreground="#475569"/>
                         </Border>
                     </StackPanel>
                 </Border>

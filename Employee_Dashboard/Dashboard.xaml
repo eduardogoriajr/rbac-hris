@@ -5,158 +5,174 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Employee_Dashboard"
         mc:Ignorable="d"
-        Title="RBAC HRIS Portal" Height="780" Width="1360" WindowStartupLocation="CenterScreen" MinWidth="1280" MinHeight="720">
-    <Window.Resources>
-        <Color x:Key="BGHover">#FFC8C8C8</Color>
-        <Color x:Key="NavHover">#FFE072AF</Color>
-    </Window.Resources>
-    <Window.Background>
-        <SolidColorBrush Color="{DynamicResource BGWhite}"/>
-    </Window.Background>
+        Title="RBAC HRIS Portal" Height="780" Width="1360"
+        WindowStartupLocation="CenterScreen" MinWidth="1200" MinHeight="700"
+        FontFamily="Segoe UI" Background="#F7F8FA">
+
     <Grid x:Name="MyGrid">
         <Grid.RowDefinitions>
-            <RowDefinition Height="70"/>
+            <RowDefinition Height="56"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="248"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Sidebar Background -->
-        <Border Grid.RowSpan="2" Grid.Column="0" Background="#FF9E156E"/>
+        <!-- Sidebar Surface -->
+        <Border Grid.RowSpan="2" Grid.Column="0" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,0,1,0"/>
 
-        <!-- Top Header Bar Background -->
-        <Border Grid.Row="0" Grid.Column="1" Background="White" BorderBrush="#FFE5E7EB" BorderThickness="0,0,0,1">
-            <Border.Effect>
-                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.06"/>
-            </Border.Effect>
+        <!-- Top Header Surface -->
+        <Border Grid.Row="0" Grid.Column="1" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1"/>
+
+        <!-- Brand Header -->
+        <Border Grid.Row="0" Grid.Column="0" BorderBrush="#E5E7EB" BorderThickness="0,0,1,1" Padding="18,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="#1D4ED8" Width="28" Height="28" CornerRadius="5" Margin="0,0,10,0">
+                    <TextBlock Text="HR" FontWeight="Bold" FontSize="12" Foreground="White"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="RBAC HRIS" FontSize="14" FontWeight="Bold" Foreground="#111827" VerticalAlignment="Center"/>
+            </StackPanel>
         </Border>
 
-        <!-- Top Header Content -->
-        <Grid Grid.Column="0" Grid.Row="0">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="25,0">
-                <Border Background="White" Width="36" Height="36" CornerRadius="8" Margin="0,0,10,0">
-                    <TextBlock Text="ED" FontWeight="Bold" FontSize="18" Foreground="#FF9E156E" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                </Border>
-                <TextBlock Text="PORTAL" FontSize="20" FontWeight="Black" Foreground="White" VerticalAlignment="Center"/>
-            </StackPanel>
-        </Grid>
-
-        <Grid Grid.Row="0" Grid.Column="1">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="25,0">
-                <TextBlock x:Name="lblPageTitle" Text="Employee Dashboard" FontSize="20" FontWeight="Bold" Foreground="#FF1F2937"/>
+        <!-- Top Bar Content -->
+        <Grid Grid.Row="0" Grid.Column="1" Margin="20,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="lblPageTitle" Text="RBAC HRIS Portal" FontSize="15" FontWeight="SemiBold" Foreground="#111827"/>
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="20,0">
-                <!-- Notifications icon with counter badge -->
-                <Grid x:Name="btnnotif" Cursor="Hand" Margin="10,0" ToolTip="Notifications">
-                    <Border Background="#FFF3F4F6" CornerRadius="20" Width="42" Height="42">
-                        <Image Source="/bell.png" Height="20" Width="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Grid x:Name="btnnotif" Cursor="Hand" Margin="0,0,8,0" ToolTip="Notifications">
+                    <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="5" Width="34" Height="34">
+                        <TextBlock Text="&#xE7E7;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#374151"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <Border x:Name="badgeNotif" Background="#FFEF4444" CornerRadius="8" MinWidth="16" Height="16" 
-                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,2,0" Padding="3,0"
+                    <Border x:Name="badgeNotif" Background="#1D4ED8" CornerRadius="7" MinWidth="15" Height="15"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-3,0" Padding="3,0"
                             Visibility="Collapsed">
-                        <TextBlock x:Name="lblNotifCount" Text="0" Foreground="White" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="lblNotifCount" Text="0" Foreground="White" FontSize="9" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                 </Grid>
 
-                <!-- Logout Button -->
-                <Border x:Name="btnlogout" Background="#FFFEE2E2" CornerRadius="8" Cursor="Hand" Margin="10,0,15,0" Padding="12,8" ToolTip="Log Out">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="/logout.png" Height="16" Width="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="Log Out" FontSize="13" FontWeight="SemiBold" Foreground="#FFB91C1C" VerticalAlignment="Center"/>
-                    </StackPanel>
+                <Border x:Name="btnlogout" Background="White" BorderBrush="#E5E7EB" BorderThickness="1"
+                        CornerRadius="5" Cursor="Hand" Padding="12,6" ToolTip="Log Out">
+                    <TextBlock Text="Sign out" FontSize="12" FontWeight="SemiBold" Foreground="#374151" VerticalAlignment="Center"/>
                 </Border>
             </StackPanel>
         </Grid>
 
-        <!-- Sidebar Items -->
-        <StackPanel Grid.Column="0" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Stretch" Margin="0,15,0,0">
-            <!-- User Avatar & Profile Summary -->
-            <Border x:Name="btnprofile" Cursor="Hand" Margin="20,10,20,15" Padding="10" Background="Transparent" CornerRadius="12">
-                <StackPanel HorizontalAlignment="Center">
-                    <Border Width="90" Height="90" CornerRadius="45" BorderBrush="White" BorderThickness="3" Background="#FFE5E7EB" Margin="0,0,0,10">
-                        <Ellipse Width="84" Height="84">
-                            <Ellipse.Fill>
-                                <ImageBrush ImageSource="/user.png"/>
-                            </Ellipse.Fill>
-                        </Ellipse>
+        <!-- Sidebar Navigation -->
+        <Grid Grid.Column="0" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="10,12">
+                <StackPanel>
+                    <TextBlock Text="WORKSPACE" FontSize="10" FontWeight="Bold" Foreground="#9CA3AF"
+                               Margin="10,2,10,6"/>
+
+                    <Border x:Name="btnhome" Cursor="Hand" Margin="0,1" CornerRadius="5"
+                            BorderThickness="3,0,0,0" BorderBrush="Transparent" Background="Transparent" Padding="10,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="icohome" Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                       Foreground="#6B7280" Width="22" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="lblbtnhome" Text="Overview" FontSize="13" FontWeight="Medium"
+                                       Foreground="#374151" VerticalAlignment="Center"/>
+                        </StackPanel>
                     </Border>
 
-                    <TextBlock x:Name="lblEmpName" Text="Employee Name" FontWeight="Bold" FontSize="17" Foreground="White" HorizontalAlignment="Center" TextAlignment="Center"/>
-                    <TextBlock x:Name="lblEmpRole" Text="Role / Department" FontSize="13" Foreground="#FFE5E7EB" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,3,0,6"/>
+                    <Border x:Name="btnpay" Cursor="Hand" Margin="0,1" CornerRadius="5"
+                            BorderThickness="3,0,0,0" BorderBrush="Transparent" Background="Transparent" Padding="10,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="icopay" Text="&#xE8C7;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                       Foreground="#6B7280" Width="22" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="lblbtnpay" Text="My Payroll" FontSize="13" FontWeight="Medium"
+                                       Foreground="#374151" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
 
-                    <Border x:Name="borderStatus" Background="#10B981" CornerRadius="10" Padding="8,2" HorizontalAlignment="Center">
-                        <TextBlock x:Name="lblStatus" Text="Active" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                    <Border x:Name="btnpayadmin" Cursor="Hand" Margin="0,1" CornerRadius="5"
+                            BorderThickness="3,0,0,0" BorderBrush="Transparent" Background="Transparent" Padding="10,8" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="icopayadmin" Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                       Foreground="#6B7280" Width="22" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="lblbtnpayadmin" Text="Payroll Management" FontSize="13" FontWeight="Medium"
+                                       Foreground="#374151" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="btnsched" Cursor="Hand" Margin="0,1" CornerRadius="5"
+                            BorderThickness="3,0,0,0" BorderBrush="Transparent" Background="Transparent" Padding="10,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="icosched" Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                       Foreground="#6B7280" Width="22" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="lblbtnsched" Text="Schedule &amp; Attendance" FontSize="13" FontWeight="Medium"
+                                       Foreground="#374151" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="btnteam" Cursor="Hand" Margin="0,1" CornerRadius="5"
+                            BorderThickness="3,0,0,0" BorderBrush="Transparent" Background="Transparent" Padding="10,8" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="icoteam" Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                       Foreground="#6B7280" Width="22" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="lblbtnteam" Text="Team Schedule" FontSize="13" FontWeight="Medium"
+                                       Foreground="#374151" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="btnaudit" Cursor="Hand" Margin="0,1" CornerRadius="5"
+                            BorderThickness="3,0,0,0" BorderBrush="Transparent" Background="Transparent" Padding="10,8" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="icoaudit" Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                       Foreground="#6B7280" Width="22" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="lblbtnaudit" Text="Users &amp; Audit Logs" FontSize="13" FontWeight="Medium"
+                                       Foreground="#374151" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="btnnavprofile" Cursor="Hand" Margin="0,1" CornerRadius="5"
+                            BorderThickness="3,0,0,0" BorderBrush="Transparent" Background="Transparent" Padding="10,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="icoprofile" Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                       Foreground="#6B7280" Width="22" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="lblbtnprofile" Text="Profile" FontSize="13" FontWeight="Medium"
+                                       Foreground="#374151" VerticalAlignment="Center"/>
+                        </StackPanel>
                     </Border>
                 </StackPanel>
-            </Border>
+            </ScrollViewer>
 
-            <Rectangle Height="1" Margin="25,5,25,20" Fill="#88FFA6E6"/>
-
-            <!-- Navigation Links -->
-            <Border x:Name="btnhome" Cursor="Hand" Margin="15,4" CornerRadius="10" Background="#FF9E156E" Padding="12,10">
-                <StackPanel Orientation="Horizontal">
-                    <Image x:Name="imghome" Source="/home.png" Height="28" Width="28" Margin="10,0"/>
-                    <Image x:Name="imghomehover" Source="/home_hover.png" Height="28" Width="28" Margin="10,0" Visibility="Collapsed"/>
-                    <TextBlock x:Name="lblbtnhome" Text="Home" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+            <!-- Compact User Footer (prevents job title/department clipping) -->
+            <Border x:Name="btnprofile" Grid.Row="1" Cursor="Hand" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0"
+                    Background="#FAFAFB" Padding="14,12">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="lblEmpName" Grid.Column="0" Text="User Name" FontWeight="SemiBold"
+                                   FontSize="12" Foreground="#111827" TextTrimming="CharacterEllipsis"/>
+                        <Border x:Name="borderStatus" Grid.Column="1" Background="#ECFDF5" CornerRadius="4" Padding="6,1" Margin="6,0,0,0">
+                            <TextBlock x:Name="lblStatus" Text="ACTIVE" FontSize="9" FontWeight="Bold" Foreground="#065F46"/>
+                        </Border>
+                    </Grid>
+                    <TextBlock x:Name="lblEmpRole" Text="Role / Department" FontSize="11" Foreground="#6B7280"
+                               Margin="0,3,0,0" TextWrapping="Wrap" LineHeight="15"/>
                 </StackPanel>
             </Border>
-
-            <Border x:Name="btnpay" Cursor="Hand" Margin="15,4" CornerRadius="10" Background="#FF9E156E" Padding="12,10">
-                <StackPanel Orientation="Horizontal">
-                    <Image x:Name="imgpay" Source="/pay.png" Height="28" Width="28" Margin="10,0"/>
-                    <Image x:Name="imgpayhover" Source="/pay_hover.png" Height="28" Width="28" Margin="10,0" Visibility="Collapsed"/>
-                    <TextBlock x:Name="lblbtnpay" Text="Payroll" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Border>
-
-            <Border x:Name="btnpayadmin" Cursor="Hand" Margin="15,4" CornerRadius="10" Background="#FF9E156E" Padding="12,10" Visibility="Collapsed">
-                <StackPanel Orientation="Horizontal">
-                    <Image x:Name="imgpayadmin" Source="/pay.png" Height="28" Width="28" Margin="10,0"/>
-                    <Image x:Name="imgpayadminhover" Source="/pay_hover.png" Height="28" Width="28" Margin="10,0" Visibility="Collapsed"/>
-                    <TextBlock x:Name="lblbtnpayadmin" Text="Payroll Admin" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Border>
-
-            <Border x:Name="btnsched" Cursor="Hand" Margin="15,4" CornerRadius="10" Background="#FF9E156E" Padding="12,10">
-                <StackPanel Orientation="Horizontal">
-                    <Image x:Name="imgsched" Source="/schedule.png" Height="28" Width="28" Margin="10,0"/>
-                    <Image x:Name="imgschedhover" Source="/schedule_hover.png" Height="28" Width="28" Margin="10,0" Visibility="Collapsed"/>
-                    <TextBlock x:Name="lblbtnsched" Text="Schedule &amp; Attendance" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Border>
-
-            <Border x:Name="btnteam" Cursor="Hand" Margin="15,4" CornerRadius="10" Background="#FF9E156E" Padding="12,10" Visibility="Collapsed">
-                <StackPanel Orientation="Horizontal">
-                    <Image x:Name="imgteam" Source="/schedule.png" Height="28" Width="28" Margin="10,0"/>
-                    <Image x:Name="imgteamhover" Source="/schedule_hover.png" Height="28" Width="28" Margin="10,0" Visibility="Collapsed"/>
-                    <TextBlock x:Name="lblbtnteam" Text="Team Roster" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Border>
-
-            <Border x:Name="btnaudit" Cursor="Hand" Margin="15,4" CornerRadius="10" Background="#FF9E156E" Padding="12,10" Visibility="Collapsed">
-                <StackPanel Orientation="Horizontal">
-                    <Image Source="/lock.png" Height="28" Width="28" Margin="10,0"/>
-                    <TextBlock x:Name="lblbtnaudit" Text="Users &amp; Audit Logs" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Border>
-
-            <Border x:Name="btnnavprofile" Cursor="Hand" Margin="15,4" CornerRadius="10" Background="#FF9E156E" Padding="12,10">
-                <StackPanel Orientation="Horizontal">
-                    <Image Source="/user.png" Height="28" Width="28" Margin="10,0"/>
-                    <TextBlock x:Name="lblbtnprofile" Text="Profile" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Border>
-        </StackPanel>
+        </Grid>
 
         <!-- Main Workspace Frame -->
-        <Frame x:Name="Main" 
-               Grid.Column="1" 
-               Grid.Row="1" 
+        <Frame x:Name="Main"
+               Grid.Column="1"
+               Grid.Row="1"
                NavigationUIVisibility="Hidden"
-               Background="#FFF8F9FA"/>
+               Background="#F7F8FA"/>
     </Grid>
 </Window>

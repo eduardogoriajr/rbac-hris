@@ -19,13 +19,13 @@
         <!-- Left Brand Section -->
         <Border Grid.Column="0" Background="#FFF8F9FA" Margin="0">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="60">
-                <Border Background="#FF9E156E" CornerRadius="20" Width="90" Height="90" Margin="0,0,0,20">
-                    <TextBlock Text="ED" Foreground="White" FontSize="44" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Border Background="#1D4ED8" CornerRadius="14" Width="76" Height="76" Margin="0,0,0,18">
+                    <TextBlock Text="HR" Foreground="White" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
-                <TextBlock Text="EMPLOYEE DASHBOARD" 
-                           FontWeight="Black" 
-                           FontSize="38"
-                           Foreground="#FF9E156E"
+                <TextBlock Text="RBAC HRIS PORTAL"
+                           FontWeight="Bold"
+                           FontSize="32"
+                           Foreground="#0F172A"
                            HorizontalAlignment="Center"
                            TextAlignment="Center"/>
                 <TextBlock Text="Access your daily attendance, personal profile, work schedule, and comprehensive salary breakdown in one unified platform." 
@@ -94,8 +94,8 @@
                         Padding="12" 
                         FontSize="18"
                         FontWeight="Bold" 
-                        Background="#FFF0F0F0"
-                        Foreground="#FF9E156E"
+                        Background="#FFFFFF"
+                        Foreground="#1D4ED8"
                         BorderThickness="0"
                         Cursor="Hand">
                     <Button.Resources>
@@ -107,7 +107,7 @@
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
                     <TextBlock Text="No account yet? " Foreground="#FFE0E0E0" FontSize="15" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="lblaccreq" Text="Submit an account request" Foreground="#FFFFA6E6" FontSize="15" FontWeight="Bold" Cursor="Hand" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="lblaccreq" Text="Submit an account request" Foreground="#BFDBFE" FontSize="15" FontWeight="Bold" Cursor="Hand" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <TextBlock Text="Demo accounts: Employee1-3, Manager, HR, Admin  |  Password: password123"

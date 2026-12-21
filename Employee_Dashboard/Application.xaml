@@ -4,15 +4,10 @@
              xmlns:local="clr-namespace:Employee_Dashboard"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
-        <Color x:Key="indigo_velvet">#FF4B296B</Color>
-        <Color x:Key="petal_pink">#FFFFA6E6</Color>
-        <Color x:Key="frosted_blue">#FF90DDF0</Color>
-        <Color x:Key="MyBlue">#FF17159E</Color>
-        <Color x:Key="BGPink">#FF9E156E</Color>
-        <Color x:Key="BGWhite">#FFF0F0F0</Color>
-        <Color x:Key="BGWhiteHover">#FFC8C8C8</Color>
-        <Color x:Key="BGHover1">#FFC8C8C8</Color>
-        <Color x:Key="BGHover2">#FFA0A0A0</Color>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

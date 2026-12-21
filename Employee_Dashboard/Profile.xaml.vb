@@ -47,23 +47,27 @@
 
         Select Case emp.Status.ToLower()
             Case "active"
-                borderProfileStatus.Background = New SolidColorBrush(Color.FromRgb(16, 185, 129))
+                borderProfileStatus.Background = New SolidColorBrush(Color.FromRgb(236, 253, 245))
+                lblProfileStatus.Foreground = New SolidColorBrush(Color.FromRgb(6, 95, 70))
             Case "on leave"
-                borderProfileStatus.Background = New SolidColorBrush(Color.FromRgb(245, 158, 11))
+                borderProfileStatus.Background = New SolidColorBrush(Color.FromRgb(255, 251, 235))
+                lblProfileStatus.Foreground = New SolidColorBrush(Color.FromRgb(146, 64, 14))
             Case Else
-                borderProfileStatus.Background = New SolidColorBrush(Color.FromRgb(107, 114, 128))
+                borderProfileStatus.Background = New SolidColorBrush(Color.FromRgb(243, 244, 246))
+                lblProfileStatus.Foreground = New SolidColorBrush(Color.FromRgb(55, 65, 81))
         End Select
 
         ' Load Performance
         Try
             Dim perf = DatabaseHelper.GetPerformance(emp.EmployeeID)
             lblRatingScore.Text = $"{perf.Rating} out of 5"
-            lblRatingStars.Text = New String("★"c, Math.Max(1, Math.Min(5, perf.Rating))) & New String("☆"c, 5 - Math.Max(1, Math.Min(5, perf.Rating)))
+            lblRatingStars.Text = New String("★"c, Math.Max(0, Math.Min(5, perf.Rating))) & New String("☆"c, 5 - Math.Max(0, Math.Min(5, perf.Rating)))
             lblReviewComment.Text = perf.Review
+            dgPerfHistory.ItemsSource = DatabaseHelper.GetPerformanceHistory(emp.EmployeeID)
         Catch ex As Exception
-            lblRatingStars.Text = "★★★★★"
-            lblRatingScore.Text = "5 out of 5"
-            lblReviewComment.Text = "Outstanding performance and dedicated work."
+            lblRatingStars.Text = "☆☆☆☆☆"
+            lblRatingScore.Text = "No rating"
+            lblReviewComment.Text = "No performance evaluation recorded yet."
         End Try
 
         ' Load Today's Attendance
@@ -88,8 +92,8 @@
         txtEmail.IsReadOnly = Not editing
         txtContact.IsReadOnly = Not editing
 
-        Dim bgBrush As Brush = If(editing, New SolidColorBrush(Colors.White), New SolidColorBrush(Color.FromRgb(249, 250, 251)))
-        Dim borderBrush As Brush = If(editing, New SolidColorBrush(Color.FromRgb(158, 21, 110)), New SolidColorBrush(Color.FromRgb(229, 231, 235)))
+        Dim bgBrush As Brush = If(editing, New SolidColorBrush(Colors.White), New SolidColorBrush(Color.FromRgb(248, 250, 252)))
+        Dim borderBrush As Brush = If(editing, New SolidColorBrush(Color.FromRgb(29, 78, 216)), New SolidColorBrush(Color.FromRgb(226, 232, 240)))
 
         borderFirstName.Background = bgBrush
         borderFirstName.BorderBrush = borderBrush
@@ -102,8 +106,8 @@
 
         pnlEditActions.Visibility = If(editing, Visibility.Visible, Visibility.Collapsed)
         lblEditModeHint.Visibility = If(editing, Visibility.Visible, Visibility.Collapsed)
-        btnToggleEdit.Content = If(editing, "✕ Cancel", "✏ Edit Details")
-        btnToggleEdit.Background = If(editing, New SolidColorBrush(Color.FromRgb(107, 114, 128)), New SolidColorBrush(Color.FromRgb(158, 21, 110)))
+        btnToggleEdit.Content = If(editing, "Cancel", "Edit Details")
+        btnToggleEdit.Background = If(editing, New SolidColorBrush(Color.FromRgb(100, 116, 139)), New SolidColorBrush(Color.FromRgb(29, 78, 216)))
     End Sub
 
     Private Sub btnToggleEdit_Click(sender As Object, e As RoutedEventArgs) Handles btnToggleEdit.Click
@@ -182,5 +186,35 @@
             txtContact.Text = _origContact
             SetEditMode(False)
         End If
+    End Sub
+
+    Private Sub btnChangePassword_Click(sender As Object, e As RoutedEventArgs) Handles btnChangePassword.Click
+        lblPwdStatus.Text = ""
+        Dim cur As String = pwbCurrent.Password
+        Dim nw As String = pwbNew.Password
+        Dim cf As String = pwbConfirm.Password
+
+        If String.IsNullOrEmpty(cur) OrElse String.IsNullOrEmpty(nw) Then
+            lblPwdStatus.Text = "Enter current and new passwords."
+            Return
+        End If
+        If nw <> cf Then
+            lblPwdStatus.Text = "New password confirmation does not match."
+            Return
+        End If
+
+        Try
+            If DatabaseHelper.ChangeOwnPassword(cur, nw) Then
+                pwbCurrent.Clear()
+                pwbNew.Clear()
+                pwbConfirm.Clear()
+                lblPwdStatus.Text = "Password updated."
+                MessageBox.Show("Your password has been updated.", "Password Changed", MessageBoxButton.OK, MessageBoxImage.Information)
+            Else
+                lblPwdStatus.Text = "Current password is incorrect."
+            End If
+        Catch ex As Exception
+            lblPwdStatus.Text = ex.Message
+        End Try
     End Sub
 End Class

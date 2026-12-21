@@ -5,87 +5,121 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
       d:DesignHeight="700" d:DesignWidth="1050"
-      Title="Payroll Administration">
+      Title="Payroll Management">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
-        <StackPanel Margin="0,0,0,30">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <StackPanel Margin="0,0,0,24">
 
-            <!-- Header Banner -->
-            <Border Background="White" CornerRadius="16" Padding="25,20" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+            <!-- Header & Payroll Cycle Generator -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
-                        <TextBlock Text="Payroll Administration (HR / Payroll)" FontSize="24" FontWeight="Bold" Foreground="#FF1F2937"/>
-                        <TextBlock Text="Manage base salaries and statutory deductions (SSS, PhilHealth, Pag-IBIG)."
-                                   FontSize="13" Foreground="#FF6B7280" Margin="0,4,0,0"/>
+                        <TextBlock Text="Payroll Management" FontSize="17" FontWeight="SemiBold" Foreground="#0F172A"/>
+                        <TextBlock Text="Generate pay-period cycles, edit compensation with live net-pay calculation, and finalize payslips."
+                                   FontSize="12" Foreground="#64748B" Margin="0,2,0,0"/>
                     </StackPanel>
-                    <Button x:Name="btnRefreshPayroll" Grid.Column="1" Content="Refresh" Padding="14,7" FontSize="13" FontWeight="Bold"
-                            Background="#FF9E156E" Foreground="White" BorderThickness="0" Cursor="Hand" VerticalAlignment="Center"/>
+                    <Button x:Name="btnRefreshPayroll" Grid.Column="1" Content="Refresh"
+                            Style="{StaticResource SecondaryButton}" VerticalAlignment="Center"/>
                 </Grid>
             </Border>
 
-            <!-- Employee Payroll Table -->
-            <Border Background="White" CornerRadius="14" Padding="22" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+            <!-- Payroll Cycle Controls -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Pay Period:" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="dpPeriodStart" Grid.Column="2" Style="{StaticResource EnterpriseDatePicker}"/>
+                    <DatePicker x:Name="dpPeriodEnd" Grid.Column="4" Style="{StaticResource EnterpriseDatePicker}"/>
+                    <Button x:Name="btnGenerateCycle" Grid.Column="6" Content="Generate Draft Cycle" Style="{StaticResource PrimaryButton}"/>
+                    <Button x:Name="btnFinalizeCycle" Grid.Column="8" Content="Finalize Cycle" Style="{StaticResource ApproveButton}"/>
+                </Grid>
+            </Border>
+
+            <!-- Payroll Table -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
                 <StackPanel>
-                    <TextBlock Text="Employee Compensation &amp; Statutory Deductions" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
-                    <DataGrid x:Name="dgPayrollAdmin" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
-                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34"
-                              BorderBrush="#FFE5E7EB" BorderThickness="1" MaxHeight="260">
+                    <TextBlock Text="Employee Compensation Table" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+                    <DataGrid x:Name="dgPayrollAdmin" Style="{StaticResource EnterpriseDataGrid}" MaxHeight="260">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding EmployeeID}" Width="55"/>
-                            <DataGridTextColumn Header="Employee" Binding="{Binding FullName}" Width="160"/>
-                            <DataGridTextColumn Header="Department" Binding="{Binding DepartmentName}" Width="130"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding EmployeeID}" Width="50"/>
+                            <DataGridTextColumn Header="Employee" Binding="{Binding FullName}" Width="140"/>
+                            <DataGridTextColumn Header="Department" Binding="{Binding DepartmentName}" Width="120"/>
                             <DataGridTextColumn Header="Job Title" Binding="{Binding JobTitle}" Width="*"/>
-                            <DataGridTextColumn Header="Base Salary" Binding="{Binding BaseSalary, StringFormat=₱{0:N2}}" Width="120"/>
-                            <DataGridTextColumn Header="SSS" Binding="{Binding SSS, StringFormat=₱{0:N2}}" Width="95"/>
-                            <DataGridTextColumn Header="PhilHealth" Binding="{Binding PhilHealth, StringFormat=₱{0:N2}}" Width="95"/>
-                            <DataGridTextColumn Header="Pag-IBIG" Binding="{Binding PagIbig, StringFormat=₱{0:N2}}" Width="95"/>
+                            <DataGridTextColumn Header="Base Salary" Binding="{Binding BaseSalary, StringFormat=₱{0:N2}}" Width="105" ElementStyle="{StaticResource RightAlignedCell}"/>
+                            <DataGridTextColumn Header="SSS" Binding="{Binding SSS, StringFormat=₱{0:N2}}" Width="80" ElementStyle="{StaticResource RightAlignedCell}"/>
+                            <DataGridTextColumn Header="PhilHealth" Binding="{Binding PhilHealth, StringFormat=₱{0:N2}}" Width="85" ElementStyle="{StaticResource RightAlignedCell}"/>
+                            <DataGridTextColumn Header="Pag-IBIG" Binding="{Binding PagIbig, StringFormat=₱{0:N2}}" Width="75" ElementStyle="{StaticResource RightAlignedCell}"/>
+                            <DataGridTextColumn Header="Tax (Est.)" Binding="{Binding WithholdingTax, StringFormat=₱{0:N2}}" Width="80" ElementStyle="{StaticResource RightAlignedCell}"/>
+                            <DataGridTextColumn Header="Net (Est.)" Binding="{Binding NetPayEstimate, StringFormat=₱{0:N2}}" Width="105" ElementStyle="{StaticResource RightAlignedCell}"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>
             </Border>
 
-            <!-- Edit Form -->
-            <Border Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+            <!-- Editor Panel with Live Net-Pay Preview -->
+            <Border Style="{StaticResource CardBorder}">
                 <StackPanel>
-                    <TextBlock x:Name="lblSelectedPayrollEmp" Text="Select an employee row above to edit salary &amp; deductions"
-                               FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,14"/>
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock x:Name="lblSelectedPayrollEmp" Text="Select a row above to edit compensation"
+                                   Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                        <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="5" Padding="10,4" HorizontalAlignment="Right">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Tax (est.): " FontSize="11" Foreground="#475569" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblPreviewTax" Text="₱0.00" FontSize="12" FontWeight="SemiBold" Foreground="#0F172A" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Net (est.): " FontSize="11" Foreground="#1D4ED8" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblPreviewNet" Text="₱0.00" FontSize="13" FontWeight="Bold" Foreground="#1D4ED8" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
 
-                    <Grid Margin="0,0,0,16">
+                    <Grid Margin="0,0,0,14">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="Base Salary (PHP)" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                            <TextBox x:Name="txtBaseSalary" Padding="8,6" FontSize="13"/>
+                            <TextBlock Text="Base Salary (PHP)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtBaseSalary" Style="{StaticResource EnterpriseTextBox}"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="SSS Deduction" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                            <TextBox x:Name="txtSSS" Padding="8,6" FontSize="13"/>
+                            <TextBlock Text="SSS" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtSSS" Style="{StaticResource EnterpriseTextBox}"/>
                         </StackPanel>
                         <StackPanel Grid.Column="4">
-                            <TextBlock Text="PhilHealth Deduction" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                            <TextBox x:Name="txtPhilHealth" Padding="8,6" FontSize="13"/>
+                            <TextBlock Text="PhilHealth" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtPhilHealth" Style="{StaticResource EnterpriseTextBox}"/>
                         </StackPanel>
                         <StackPanel Grid.Column="6">
-                            <TextBlock Text="Pag-IBIG Deduction" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                            <TextBox x:Name="txtPagIbig" Padding="8,6" FontSize="13"/>
+                            <TextBlock Text="Pag-IBIG" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtPagIbig" Style="{StaticResource EnterpriseTextBox}"/>
                         </StackPanel>
                     </Grid>
 
-                    <Button x:Name="btnSavePayroll" Content="Save Compensation Update" HorizontalAlignment="Left"
-                            Background="#FF9E156E" Foreground="White" FontWeight="Bold" FontSize="14"
-                            Padding="18,10" BorderThickness="0" Cursor="Hand"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="btnSavePayroll" Content="Save Update" Style="{StaticResource PrimaryButton}"/>
+                        <TextBlock Text="Saves trigger employee notification and UPDATE_SALARY audit log without raw amounts."
+                                   FontSize="11" Foreground="#64748B" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    </StackPanel>
                 </StackPanel>
             </Border>
 

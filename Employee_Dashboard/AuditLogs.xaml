@@ -7,102 +7,181 @@
       d:DesignHeight="700" d:DesignWidth="1050"
       Title="Users &amp; Audit Logs">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
-        <StackPanel Margin="0,0,0,30">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <StackPanel Margin="0,0,0,24">
 
-            <!-- Header Banner -->
-            <Border Background="White" CornerRadius="16" Padding="25,20" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
-                        <TextBlock Text="Users &amp; Security Audit Logs" FontSize="24" FontWeight="Bold" Foreground="#FF1F2937"/>
-                        <TextBlock Text="Manage role assignments and review access logs."
-                                   FontSize="13" Foreground="#FF6B7280" Margin="0,4,0,0"/>
+                        <TextBlock Text="Users &amp; Audit Logs" FontSize="17" FontWeight="SemiBold" Foreground="#0F172A"/>
+                        <TextBlock Text="Manage accounts, onboard registration requests, and review access logs."
+                                   FontSize="12" Foreground="#64748B" Margin="0,2,0,0"/>
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="Outcome Filter:" FontSize="13" FontWeight="SemiBold" Foreground="#FF374151" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                        <ComboBox x:Name="cbOutcomeFilter" Width="130" Padding="8,6" FontSize="13" SelectedIndex="0" Margin="0,0,10,0">
-                            <ComboBoxItem Content="ALL"/>
-                            <ComboBoxItem Content="ALLOWED"/>
-                            <ComboBoxItem Content="DENIED"/>
-                        </ComboBox>
-                        <Button x:Name="btnRefreshAudit" Content="Refresh" Padding="14,7" FontSize="13" FontWeight="Bold"
-                                Background="#FF9E156E" Foreground="White" BorderThickness="0" Cursor="Hand"/>
-                    </StackPanel>
+                    <Border Grid.Column="1" Background="#F1F5F9" CornerRadius="4" Padding="8,4" VerticalAlignment="Center">
+                        <TextBlock Text="No salary access" FontSize="11" FontWeight="SemiBold" Foreground="#334155"/>
+                    </Border>
                 </Grid>
             </Border>
 
-            <!-- Role Assignment Card (Zero Salary Columns) -->
-            <Border Background="White" CornerRadius="14" Padding="22" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
+            <!-- Audit Log Table + Filters -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
                 <StackPanel>
-                    <TextBlock Text="User Role Assignment (AssignRoles)" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Security Audit Log (Append-Only)" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBox x:Name="txtAuditSearch" Style="{StaticResource EnterpriseTextBox}" Width="190"
+                                     ToolTip="Search actor ID, role, action, or details" Margin="0,0,8,0"/>
+                            <ComboBox x:Name="cbOutcomeFilter" Style="{StaticResource EnterpriseComboBox}" Width="105" SelectedIndex="0" Margin="0,0,8,0">
+                                <ComboBoxItem Content="ALL"/>
+                                <ComboBoxItem Content="ALLOWED"/>
+                                <ComboBoxItem Content="DENIED"/>
+                            </ComboBox>
+                            <Button x:Name="btnRefreshAudit" Content="Refresh" Style="{StaticResource SecondaryButton}"/>
+                        </StackPanel>
+                    </Grid>
 
-                    <Grid Margin="0,0,0,14">
+                    <DataGrid x:Name="dgAuditLogs" Style="{StaticResource EnterpriseDataGrid}" MaxHeight="240">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding LogId}" Width="50"/>
+                            <DataGridTextColumn Header="Timestamp (UTC)" Binding="{Binding TimestampUtc}" Width="180"/>
+                            <DataGridTextColumn Header="Actor" Binding="{Binding ActorUserId}" Width="55"/>
+                            <DataGridTextColumn Header="Role" Binding="{Binding ActorRole}" Width="90"/>
+                            <DataGridTextColumn Header="Action" Binding="{Binding ActionType}" Width="140"/>
+                            <DataGridTextColumn Header="Target" Binding="{Binding TargetUserId}" Width="55"/>
+                            <DataGridTemplateColumn Header="Outcome" Width="85">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding OutcomeBg}" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding Outcome}" FontSize="10" FontWeight="SemiBold" Foreground="{Binding OutcomeFg}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- User Role & Department Assignment -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="User Role &amp; Department Assignment" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+
+                    <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="1.6*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="1.1*"/>
+                            <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="1.2*"/>
-                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="Select Account" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                            <ComboBox x:Name="cbTargetUser" Padding="8,6" FontSize="13" DisplayMemberPath="Username"/>
+                            <TextBlock Text="Account" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbTargetUser" Style="{StaticResource EnterpriseComboBox}" DisplayMemberPath="Username"/>
                         </StackPanel>
-
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="Assign New Role" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                            <ComboBox x:Name="cbNewRole" Padding="8,6" FontSize="13" SelectedIndex="0">
+                            <TextBlock Text="Role" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbNewRole" Style="{StaticResource EnterpriseComboBox}" SelectedIndex="0">
                                 <ComboBoxItem Content="employee"/>
                                 <ComboBoxItem Content="manager"/>
                                 <ComboBoxItem Content="hr_payroll"/>
                                 <ComboBoxItem Content="it_admin"/>
                             </ComboBox>
                         </StackPanel>
-
-                        <Button x:Name="btnUpdateRole" Grid.Column="4" Content="Update Role" VerticalAlignment="Bottom"
-                                Padding="16,8" FontSize="13" FontWeight="Bold" Background="#FF9E156E" Foreground="White"
-                                BorderThickness="0" Cursor="Hand"/>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Department" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbNewDept" Style="{StaticResource EnterpriseComboBox}" DisplayMemberPath="DepartmentName"/>
+                        </StackPanel>
+                        <Button x:Name="btnUpdateRole" Grid.Column="6" Content="Apply Changes"
+                                Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom"/>
                     </Grid>
 
-                    <DataGrid x:Name="dgUsers" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
-                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34"
-                              BorderBrush="#FFE5E7EB" BorderThickness="1" MaxHeight="220">
+                    <DataGrid x:Name="dgUsers" Style="{StaticResource EnterpriseDataGrid}" MaxHeight="190">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding EmployeeID}" Width="60"/>
-                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="140"/>
-                            <DataGridTextColumn Header="Name" Binding="{Binding FullName}" Width="180"/>
-                            <DataGridTextColumn Header="Department" Binding="{Binding DepartmentName}" Width="160"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding EmployeeID}" Width="50"/>
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="120"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding FullName}" Width="160"/>
+                            <DataGridTextColumn Header="Department" Binding="{Binding DepartmentName}" Width="140"/>
                             <DataGridTextColumn Header="Job Title" Binding="{Binding JobTitle}" Width="*"/>
-                            <DataGridTextColumn Header="Current Role" Binding="{Binding RoleDisplay}" Width="120"/>
+                            <DataGridTextColumn Header="Role" Binding="{Binding RoleDisplay}" Width="105"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>
             </Border>
 
-            <!-- Append-Only Audit Logs Grid -->
-            <Border Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+            <!-- Account Registration Onboarding Transaction -->
+            <Border Style="{StaticResource CardBorder}">
                 <StackPanel>
-                    <TextBlock Text="Append-Only Security Audit Logs (Newest First)" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
+                    <TextBlock Text="Account Onboarding Requests" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
 
-                    <DataGrid x:Name="dgAuditLogs" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
-                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34"
-                              BorderBrush="#FFE5E7EB" BorderThickness="1" MinHeight="260">
+                    <DataGrid x:Name="dgAccountRequests" Style="{StaticResource EnterpriseDataGrid}" MaxHeight="170" Margin="0,0,0,12">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding LogId}" Width="55"/>
-                            <DataGridTextColumn Header="Timestamp (UTC)" Binding="{Binding TimestampUtc}" Width="195"/>
-                            <DataGridTextColumn Header="Actor ID" Binding="{Binding ActorUserId}" Width="70"/>
-                            <DataGridTextColumn Header="Actor Role" Binding="{Binding ActorRole}" Width="100"/>
-                            <DataGridTextColumn Header="Action" Binding="{Binding ActionType}" Width="130"/>
-                            <DataGridTextColumn Header="Target ID" Binding="{Binding TargetUserId}" Width="75"/>
-                            <DataGridTextColumn Header="Outcome" Binding="{Binding Outcome}" Width="85"/>
-                            <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding RequestID}" Width="50"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding FullName}" Width="145"/>
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="125"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                            <DataGridTextColumn Header="Submitted" Binding="{Binding CreatedDisplay}" Width="125"/>
+                            <DataGridTemplateColumn Header="Status" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding StatusBg}" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding Status}" FontSize="10" FontWeight="SemiBold" Foreground="{Binding StatusFg}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="1.3*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="0.9*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="0.9*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Department" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbOnboardDept" Style="{StaticResource EnterpriseComboBox}" DisplayMemberPath="DepartmentName"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Job Position" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbOnboardJob" Style="{StaticResource EnterpriseComboBox}" DisplayMemberPath="JobTitle"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Schedule Type" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbOnboardLevel" Style="{StaticResource EnterpriseComboBox}" SelectedIndex="0">
+                                <ComboBoxItem Content="Fixed"/>
+                                <ComboBoxItem Content="Flexible"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="6">
+                            <TextBlock Text="Role" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbOnboardRole" Style="{StaticResource EnterpriseComboBox}" SelectedIndex="0">
+                                <ComboBoxItem Content="employee"/>
+                                <ComboBoxItem Content="manager"/>
+                                <ComboBoxItem Content="hr_payroll"/>
+                                <ComboBoxItem Content="it_admin"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <Button x:Name="btnApproveReq" Grid.Column="8" Content="Approve &amp; Onboard" Style="{StaticResource ApproveButton}" VerticalAlignment="Bottom"/>
+                        <Button x:Name="btnRejectReq" Grid.Column="10" Content="Reject" Style="{StaticResource DangerButton}" VerticalAlignment="Bottom"/>
+                    </Grid>
                 </StackPanel>
             </Border>
 

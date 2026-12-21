@@ -11,3 +11,6 @@
 .env
 .env.local
 *.secrets.json
+*.sql.bak
+*_backup.sql
+*.dump

@@ -192,6 +192,32 @@ Public Class LeaveRequestItem
     Public Property Status As String = "Pending"
     Public Property CreatedAt As DateTime
 
+    Public ReadOnly Property StatusBg As String
+        Get
+            Select Case Status.ToLowerInvariant()
+                Case "approved"
+                    Return "#ECFDF5"
+                Case "rejected"
+                    Return "#FEF2F2"
+                Case Else
+                    Return "#FFFBEB"
+            End Select
+        End Get
+    End Property
+
+    Public ReadOnly Property StatusFg As String
+        Get
+            Select Case Status.ToLowerInvariant()
+                Case "approved"
+                    Return "#065F46"
+                Case "rejected"
+                    Return "#991B1B"
+                Case Else
+                    Return "#92400E"
+            End Select
+        End Get
+    End Property
+
     Public ReadOnly Property DateRangeDisplay As String
         Get
             Return $"{DateFrom:MMM dd, yyyy} to {DateTo:MMM dd, yyyy}"
@@ -283,6 +309,18 @@ Public Class AuditLogEntry
     Public ReadOnly Property Outcome As String
     Public ReadOnly Property Details As String
 
+    Public ReadOnly Property OutcomeBg As String
+        Get
+            Return If(String.Equals(Outcome, "ALLOWED", StringComparison.OrdinalIgnoreCase), "#ECFDF5", "#FEF2F2")
+        End Get
+    End Property
+
+    Public ReadOnly Property OutcomeFg As String
+        Get
+            Return If(String.Equals(Outcome, "ALLOWED", StringComparison.OrdinalIgnoreCase), "#065F46", "#991B1B")
+        End Get
+    End Property
+
     Public Sub New(logId As Integer,
                    timestampUtc As String,
                    actorUserId As Integer,
@@ -306,6 +344,7 @@ Public Class UserRoleRecord
     Public Property EmployeeID As Integer
     Public Property Username As String = ""
     Public Property FullName As String = ""
+    Public Property DepartmentID As Integer
     Public Property DepartmentName As String = ""
     Public Property JobTitle As String = ""
     Public Property CurrentRole As UserRole = UserRole.Employee
@@ -313,6 +352,53 @@ Public Class UserRoleRecord
     Public ReadOnly Property RoleDisplay As String
         Get
             Return UserSession.ToDbRoleString(CurrentRole)
+        End Get
+    End Property
+End Class
+
+Public Class DepartmentOption
+    Public Property DepartmentID As Integer
+    Public Property DepartmentName As String = ""
+End Class
+
+Public Class AccountRequestItem
+    Public Property RequestID As Integer
+    Public Property FullName As String = ""
+    Public Property Email As String = ""
+    Public Property Contact As String = ""
+    Public Property Username As String = ""
+    Public Property Status As String = "Pending"
+    Public Property CreatedAt As DateTime
+
+    Public ReadOnly Property CreatedDisplay As String
+        Get
+            Return CreatedAt.ToString("yyyy-MM-dd HH:mm")
+        End Get
+    End Property
+
+    Public ReadOnly Property StatusBg As String
+        Get
+            Select Case Status.ToLowerInvariant()
+                Case "approved"
+                    Return "#ECFDF5"
+                Case "rejected"
+                    Return "#FEF2F2"
+                Case Else
+                    Return "#FFFBEB"
+            End Select
+        End Get
+    End Property
+
+    Public ReadOnly Property StatusFg As String
+        Get
+            Select Case Status.ToLowerInvariant()
+                Case "approved"
+                    Return "#065F46"
+                Case "rejected"
+                    Return "#991B1B"
+                Case Else
+                    Return "#92400E"
+            End Select
         End Get
     End Property
 End Class
@@ -341,6 +427,32 @@ Public Class TeamLeaveRequestRow
     Public Property Reason As String = ""
     Public Property Status As String = "Pending"
 
+    Public ReadOnly Property StatusBg As String
+        Get
+            Select Case Status.ToLowerInvariant()
+                Case "approved"
+                    Return "#ECFDF5"
+                Case "rejected"
+                    Return "#FEF2F2"
+                Case Else
+                    Return "#FFFBEB"
+            End Select
+        End Get
+    End Property
+
+    Public ReadOnly Property StatusFg As String
+        Get
+            Select Case Status.ToLowerInvariant()
+                Case "approved"
+                    Return "#065F46"
+                Case "rejected"
+                    Return "#991B1B"
+                Case Else
+                    Return "#92400E"
+            End Select
+        End Get
+    End Property
+
     Public ReadOnly Property DateRangeDisplay As String
         Get
             Return $"{DateFrom:MMM dd, yyyy} - {DateTo:MMM dd, yyyy}"
@@ -358,4 +470,123 @@ Public Class PayrollAdminRow
     Public Property SSS As Double
     Public Property PhilHealth As Double
     Public Property PagIbig As Double
+
+    Public ReadOnly Property WithholdingTax As Double
+        Get
+            Dim taxable As Double = Math.Max(0.0, BaseSalary - (SSS + PhilHealth + PagIbig))
+            If taxable <= 20833.0 Then
+                Return 0.0
+            ElseIf taxable <= 33333.0 Then
+                Return Math.Round((taxable - 20833.0) * 0.15, 2)
+            ElseIf taxable <= 66667.0 Then
+                Return Math.Round(1875.0 + (taxable - 33333.0) * 0.2, 2)
+            Else
+                Return Math.Round(8541.67 + (taxable - 66667.0) * 0.25, 2)
+            End If
+        End Get
+    End Property
+
+    Public ReadOnly Property NetPayEstimate As Double
+        Get
+            Return Math.Round(BaseSalary - (SSS + PhilHealth + PagIbig + WithholdingTax), 2)
+        End Get
+    End Property
+End Class
+
+Public Class JobPositionOption
+    Public Property JobRoleID As Integer
+    Public Property JobTitle As String = ""
+End Class
+
+Public Class PayrollPeriodItem
+    Public Property PayID As Integer
+    Public Property EmployeeID As Integer
+    Public Property PeriodStart As Date
+    Public Property PeriodEnd As Date
+    Public Property BasicSalary As Double
+    Public Property OvertimeHours As Double
+    Public Property UndertimeHours As Double
+    Public Property GrossPay As Double
+    Public Property SSS As Double
+    Public Property PhilHealth As Double
+    Public Property PagIbig As Double
+    Public Property WithholdingTax As Double
+    Public Property NetPay As Double
+    Public Property Status As String = "Draft"
+
+    Public ReadOnly Property PeriodLabel As String
+        Get
+            Return $"{PeriodStart:MMM dd, yyyy} - {PeriodEnd:MMM dd, yyyy} ({Status})"
+        End Get
+    End Property
+End Class
+
+Public Class AttendanceCorrectionRow
+    Public Property CorrectionID As Integer
+    Public Property AttendanceID As Integer
+    Public Property EmployeeID As Integer
+    Public Property EmployeeName As String = ""
+    Public Property RecordDate As Date
+    Public Property RequestedTimeIn As TimeSpan?
+    Public Property RequestedTimeOut As TimeSpan?
+    Public Property Reason As String = ""
+    Public Property Status As String = "Pending"
+    Public Property CreatedAt As DateTime
+
+    Public ReadOnly Property DateDisplay As String
+        Get
+            Return RecordDate.ToString("MMM dd, yyyy")
+        End Get
+    End Property
+
+    Public ReadOnly Property RequestedInDisplay As String
+        Get
+            Return If(RequestedTimeIn.HasValue, DateTime.Today.Add(RequestedTimeIn.Value).ToString("hh:mm tt"), "--:--")
+        End Get
+    End Property
+
+    Public ReadOnly Property RequestedOutDisplay As String
+        Get
+            Return If(RequestedTimeOut.HasValue, DateTime.Today.Add(RequestedTimeOut.Value).ToString("hh:mm tt"), "--:--")
+        End Get
+    End Property
+
+    Public ReadOnly Property StatusBg As String
+        Get
+            Select Case Status.ToLowerInvariant()
+                Case "approved"
+                    Return "#ECFDF5"
+                Case "rejected"
+                    Return "#FEF2F2"
+                Case Else
+                    Return "#FFFBEB"
+            End Select
+        End Get
+    End Property
+
+    Public ReadOnly Property StatusFg As String
+        Get
+            Select Case Status.ToLowerInvariant()
+                Case "approved"
+                    Return "#065F46"
+                Case "rejected"
+                    Return "#991B1B"
+                Case Else
+                    Return "#92400E"
+            End Select
+        End Get
+    End Property
+End Class
+
+Public Class PerformanceReviewRow
+    Public Property PerformanceID As Integer
+    Public Property EmployeeID As Integer
+    Public Property Rating As Integer
+    Public Property ReviewText As String = ""
+
+    Public ReadOnly Property RatingDisplay As String
+        Get
+            Return $"{Rating} / 5"
+        End Get
+    End Property
 End Class

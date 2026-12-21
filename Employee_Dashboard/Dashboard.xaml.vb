@@ -1,4 +1,8 @@
 ﻿Public Class Dashboard
+    Private ReadOnly _accentBrush As New SolidColorBrush(Color.FromRgb(29, 78, 216))
+    Private ReadOnly _accentTintBrush As New SolidColorBrush(Color.FromRgb(239, 246, 255))
+    Private ReadOnly _textPrimaryBrush As New SolidColorBrush(Color.FromRgb(51, 65, 85))
+    Private ReadOnly _textMutedBrush As New SolidColorBrush(Color.FromRgb(100, 116, 139))
 
     Private Sub Dashboard_Loaded(sender As Object, e As RoutedEventArgs) Handles MyBase.Loaded
         If Not UserSession.IsLoggedIn Then
@@ -27,19 +31,22 @@
     Public Sub LoadEmployeeInfo()
         If UserSession.CurrentEmployee IsNot Nothing Then
             lblEmpName.Text = UserSession.CurrentEmployee.FullName
-            lblEmpRole.Text = $"{UserSession.CurrentEmployee.JobTitle} • {UserSession.CurrentEmployee.DepartmentName}"
+            lblEmpRole.Text = $"{UserSession.CurrentEmployee.JobTitle} · {UserSession.CurrentEmployee.DepartmentName}"
             lblStatus.Text = UserSession.CurrentEmployee.Status.ToUpper()
 
             Select Case UserSession.CurrentEmployee.Status.ToLower()
                 Case "active"
-                    borderStatus.Background = New SolidColorBrush(Color.FromRgb(16, 185, 129))
+                    borderStatus.Background = New SolidColorBrush(Color.FromRgb(236, 253, 245))
+                    lblStatus.Foreground = New SolidColorBrush(Color.FromRgb(6, 95, 70))
                 Case "on leave"
-                    borderStatus.Background = New SolidColorBrush(Color.FromRgb(245, 158, 11))
+                    borderStatus.Background = New SolidColorBrush(Color.FromRgb(255, 251, 235))
+                    lblStatus.Foreground = New SolidColorBrush(Color.FromRgb(146, 64, 14))
                 Case Else
-                    borderStatus.Background = New SolidColorBrush(Color.FromRgb(107, 114, 128))
+                    borderStatus.Background = New SolidColorBrush(Color.FromRgb(243, 244, 246))
+                    lblStatus.Foreground = New SolidColorBrush(Color.FromRgb(55, 65, 81))
             End Select
         Else
-            lblEmpName.Text = "Employee"
+            lblEmpName.Text = "User"
             lblEmpRole.Text = "Department"
         End If
     End Sub
@@ -60,65 +67,36 @@
         End If
     End Sub
 
-    Private Sub SetButtonActive(btn As Border, lbl As TextBlock, imgDef As Image, imgHov As Image)
+    Private Sub SetButtonActive(btn As Border, lbl As TextBlock, ico As TextBlock)
         ResetAllNavButtons()
-        Dim pinkActive As Color = DirectCast(Application.Current.FindResource("petal_pink"), Color)
-        Dim pinkDark As Color = DirectCast(Application.Current.FindResource("BGPink"), Color)
+        btn.Background = _accentTintBrush
+        btn.BorderBrush = _accentBrush
+        lbl.Foreground = _accentBrush
+        lbl.FontWeight = FontWeights.SemiBold
+        If ico IsNot Nothing Then ico.Foreground = _accentBrush
+    End Sub
 
-        btn.Background = New SolidColorBrush(pinkActive)
-        lbl.Foreground = New SolidColorBrush(pinkDark)
-        lbl.FontWeight = FontWeights.Bold
-
-        If imgDef IsNot Nothing Then imgDef.Visibility = Visibility.Collapsed
-        If imgHov IsNot Nothing Then imgHov.Visibility = Visibility.Visible
+    Private Sub ResetNavButton(btn As Border, lbl As TextBlock, ico As TextBlock)
+        btn.Background = Brushes.Transparent
+        btn.BorderBrush = Brushes.Transparent
+        lbl.Foreground = _textPrimaryBrush
+        lbl.FontWeight = FontWeights.Medium
+        If ico IsNot Nothing Then ico.Foreground = _textMutedBrush
     End Sub
 
     Private Sub ResetAllNavButtons()
-        Dim pinkDark As Color = DirectCast(Application.Current.FindResource("BGPink"), Color)
-        Dim whiteColor As Color = Colors.White
-
-        btnhome.Background = New SolidColorBrush(pinkDark)
-        lblbtnhome.Foreground = New SolidColorBrush(whiteColor)
-        lblbtnhome.FontWeight = FontWeights.SemiBold
-        imghome.Visibility = Visibility.Visible
-        imghomehover.Visibility = Visibility.Collapsed
-
-        btnpay.Background = New SolidColorBrush(pinkDark)
-        lblbtnpay.Foreground = New SolidColorBrush(whiteColor)
-        lblbtnpay.FontWeight = FontWeights.SemiBold
-        imgpay.Visibility = Visibility.Visible
-        imgpayhover.Visibility = Visibility.Collapsed
-
-        btnpayadmin.Background = New SolidColorBrush(pinkDark)
-        lblbtnpayadmin.Foreground = New SolidColorBrush(whiteColor)
-        lblbtnpayadmin.FontWeight = FontWeights.SemiBold
-        imgpayadmin.Visibility = Visibility.Visible
-        imgpayadminhover.Visibility = Visibility.Collapsed
-
-        btnsched.Background = New SolidColorBrush(pinkDark)
-        lblbtnsched.Foreground = New SolidColorBrush(whiteColor)
-        lblbtnsched.FontWeight = FontWeights.SemiBold
-        imgsched.Visibility = Visibility.Visible
-        imgschedhover.Visibility = Visibility.Collapsed
-
-        btnteam.Background = New SolidColorBrush(pinkDark)
-        lblbtnteam.Foreground = New SolidColorBrush(whiteColor)
-        lblbtnteam.FontWeight = FontWeights.SemiBold
-        imgteam.Visibility = Visibility.Visible
-        imgteamhover.Visibility = Visibility.Collapsed
-
-        btnaudit.Background = New SolidColorBrush(pinkDark)
-        lblbtnaudit.Foreground = New SolidColorBrush(whiteColor)
-        lblbtnaudit.FontWeight = FontWeights.SemiBold
-
-        btnnavprofile.Background = New SolidColorBrush(pinkDark)
-        lblbtnprofile.Foreground = New SolidColorBrush(whiteColor)
-        lblbtnprofile.FontWeight = FontWeights.SemiBold
+        ResetNavButton(btnhome, lblbtnhome, icohome)
+        ResetNavButton(btnpay, lblbtnpay, icopay)
+        ResetNavButton(btnpayadmin, lblbtnpayadmin, icopayadmin)
+        ResetNavButton(btnsched, lblbtnsched, icosched)
+        ResetNavButton(btnteam, lblbtnteam, icoteam)
+        ResetNavButton(btnaudit, lblbtnaudit, icoaudit)
+        ResetNavButton(btnnavprofile, lblbtnprofile, icoprofile)
     End Sub
 
     Public Sub NavigateToHome()
-        SetButtonActive(btnhome, lblbtnhome, imghome, imghomehover)
-        lblPageTitle.Text = "Employee Dashboard"
+        SetButtonActive(btnhome, lblbtnhome, icohome)
+        lblPageTitle.Text = "Overview"
         Main.Navigate(New Home(Me))
     End Sub
 
@@ -128,8 +106,8 @@
             MessageBox.Show("Access denied: You do not have permission to view payroll data.", "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning)
             Return
         End If
-        SetButtonActive(btnpay, lblbtnpay, imgpay, imgpayhover)
-        lblPageTitle.Text = "Payroll & Salary Breakdown"
+        SetButtonActive(btnpay, lblbtnpay, icopay)
+        lblPageTitle.Text = "My Payroll"
         Main.Navigate(New Payroll())
     End Sub
 
@@ -139,14 +117,14 @@
             MessageBox.Show("Access denied: HR & Payroll role required.", "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning)
             Return
         End If
-        SetButtonActive(btnpayadmin, lblbtnpayadmin, imgpayadmin, imgpayadminhover)
-        lblPageTitle.Text = "Payroll Administration (HR)"
+        SetButtonActive(btnpayadmin, lblbtnpayadmin, icopayadmin)
+        lblPageTitle.Text = "Payroll Management"
         Main.Navigate(New PayrollAdmin())
     End Sub
 
     Public Sub NavigateToSchedule()
-        SetButtonActive(btnsched, lblbtnsched, imgsched, imgschedhover)
-        lblPageTitle.Text = "Work Schedule & Attendance"
+        SetButtonActive(btnsched, lblbtnsched, icosched)
+        lblPageTitle.Text = "Schedule & Attendance"
         Main.Navigate(New Schedule(Me))
     End Sub
 
@@ -156,8 +134,8 @@
             MessageBox.Show("Access denied: Manager role required.", "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning)
             Return
         End If
-        SetButtonActive(btnteam, lblbtnteam, imgteam, imgteamhover)
-        lblPageTitle.Text = "Department Team Roster & Approvals"
+        SetButtonActive(btnteam, lblbtnteam, icoteam)
+        lblPageTitle.Text = "Team Schedule & Approvals"
         Main.Navigate(New TeamSchedule(Me))
     End Sub
 
@@ -167,20 +145,14 @@
             MessageBox.Show("Access denied: IT Admin role required.", "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning)
             Return
         End If
-        SetButtonActive(btnaudit, lblbtnaudit, Nothing, Nothing)
-        lblPageTitle.Text = "Users & Security Audit Logs"
+        SetButtonActive(btnaudit, lblbtnaudit, icoaudit)
+        lblPageTitle.Text = "Users & Audit Logs"
         Main.Navigate(New AuditLogs())
     End Sub
 
     Public Sub NavigateToProfile()
-        ResetAllNavButtons()
-        Dim pinkActive As Color = DirectCast(Application.Current.FindResource("petal_pink"), Color)
-        Dim pinkDark As Color = DirectCast(Application.Current.FindResource("BGPink"), Color)
-        btnnavprofile.Background = New SolidColorBrush(pinkActive)
-        lblbtnprofile.Foreground = New SolidColorBrush(pinkDark)
-        lblbtnprofile.FontWeight = FontWeights.Bold
-
-        lblPageTitle.Text = "Personal & Work Profile"
+        SetButtonActive(btnnavprofile, lblbtnprofile, icoprofile)
+        lblPageTitle.Text = "Profile"
         Main.Navigate(New Profile(Me))
     End Sub
 
@@ -218,13 +190,13 @@
 
     Private Sub btnnotif_MouseDown(sender As Object, e As MouseButtonEventArgs) Handles btnnotif.MouseDown
         ResetAllNavButtons()
-        lblPageTitle.Text = "Notifications & Alerts"
+        lblPageTitle.Text = "Notifications"
         Main.Navigate(New Notification(Me))
     End Sub
 
     Private Sub btnlogout_MouseDown(sender As Object, e As MouseButtonEventArgs) Handles btnlogout.MouseDown
-        Dim result As MessageBoxResult = MessageBox.Show("Are you sure you want to log out of your session?",
-                                                         "Confirm Logout", MessageBoxButton.YesNo, MessageBoxImage.Question)
+        Dim result As MessageBoxResult = MessageBox.Show("Sign out of your current session?",
+                                                         "Confirm Sign Out", MessageBoxButton.YesNo, MessageBoxImage.Question)
         If result = MessageBoxResult.Yes Then
             UserSession.Clear()
             Dim login As New MainWindow()

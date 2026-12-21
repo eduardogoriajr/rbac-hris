@@ -5,92 +5,176 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
       d:DesignHeight="700" d:DesignWidth="1050"
-      Title="Team Roster &amp; Approvals">
+      Title="Team Schedule &amp; Approvals">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
-        <StackPanel Margin="0,0,0,30">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <StackPanel Margin="0,0,0,24">
 
-            <!-- Header Banner -->
-            <Border Background="White" CornerRadius="16" Padding="25,20" Margin="0,0,0,20" BorderBrush="#FFE5E7EB" BorderThickness="1">
-                <StackPanel>
-                    <TextBlock Text="Department Team Roster &amp; Approvals" FontSize="24" FontWeight="Bold" Foreground="#FF1F2937"/>
-                    <TextBlock x:Name="lblDeptScope" Text="Department team members, shifts, and leave requests."
-                               FontSize="13" Foreground="#FF6B7280" Margin="0,4,0,0"/>
-                </StackPanel>
+            <!-- Header -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Team Schedule &amp; Approvals" FontSize="17" FontWeight="SemiBold" Foreground="#0F172A"/>
+                        <TextBlock x:Name="lblDeptScope" Text="Department-scoped roster, shifts, corrections, leaves, and evaluations."
+                                   FontSize="12" Foreground="#64748B" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#F1F5F9" CornerRadius="4" Padding="8,4" VerticalAlignment="Center">
+                        <TextBlock Text="No salary access" FontSize="11" FontWeight="SemiBold" Foreground="#334155"/>
+                    </Border>
+                </Grid>
             </Border>
 
-            <!-- Top Grid: Team Members + Assign Shift Form -->
-            <Grid Margin="0,0,0,20">
+            <!-- Top Row: Team Roster + Assign/Edit Shift -->
+            <Grid Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="1.4*"/>
-                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="16"/>
                     <ColumnDefinition Width="1*"/>
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}">
                     <StackPanel>
-                        <TextBlock Text="Department Team Members" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
-                        <DataGrid x:Name="dgTeamMembers" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
-                                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34"
-                                  BorderBrush="#FFE5E7EB" BorderThickness="1" MaxHeight="240">
+                        <TextBlock Text="Department Members" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+                        <DataGrid x:Name="dgTeamMembers" Style="{StaticResource EnterpriseDataGrid}" MaxHeight="220">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="ID" Binding="{Binding EmployeeID}" Width="55"/>
+                                <DataGridTextColumn Header="ID" Binding="{Binding EmployeeID}" Width="50"/>
                                 <DataGridTextColumn Header="Name" Binding="{Binding FullName}" Width="160"/>
                                 <DataGridTextColumn Header="Job Title" Binding="{Binding JobTitle}" Width="*"/>
-                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="90"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="85"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </StackPanel>
                 </Border>
 
-                <Border Grid.Column="2" Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1" VerticalAlignment="Top">
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" VerticalAlignment="Top">
                     <StackPanel>
-                        <TextBlock Text="Assign Shift (Same Department Only)" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" Margin="0,0,0,12"/>
-
-                        <TextBlock Text="Select Team Member" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                        <ComboBox x:Name="cbTeamMember" Padding="8,6" FontSize="13" DisplayMemberPath="DisplayLabel" Margin="0,0,0,12"/>
-
-                        <TextBlock Text="Shift Date" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                        <DatePicker x:Name="dpShiftDate" Padding="6" FontSize="13" Margin="0,0,0,12"/>
-
-                        <TextBlock Text="Shift Template" FontSize="12" FontWeight="SemiBold" Foreground="#FF374151" Margin="0,0,0,4"/>
-                        <ComboBox x:Name="cbShiftTemplate" Padding="8,6" FontSize="13" DisplayMemberPath="DisplayString" Margin="0,0,0,16"/>
-
-                        <Button x:Name="btnAssignShift" Content="Assign Shift" Background="#FF9E156E" Foreground="White"
-                                FontWeight="Bold" FontSize="14" Padding="14,10" BorderThickness="0" Cursor="Hand"/>
+                        <TextBlock Text="Assign / Edit Shift" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+                        <TextBlock Text="Team Member" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="cbTeamMember" Style="{StaticResource EnterpriseComboBox}" DisplayMemberPath="DisplayLabel" Margin="0,0,0,8"/>
+                        <TextBlock Text="Shift Date" Style="{StaticResource FieldLabel}"/>
+                        <DatePicker x:Name="dpShiftDate" Style="{StaticResource EnterpriseDatePicker}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Shift Template" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="cbShiftTemplate" Style="{StaticResource EnterpriseComboBox}" DisplayMemberPath="DisplayString" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="lblDoubleBookWarning" Text="" FontSize="11" Foreground="#92400E" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
+                        <Button x:Name="btnAssignShift" Content="Assign Shift" Style="{StaticResource PrimaryButton}"/>
                     </StackPanel>
                 </Border>
             </Grid>
 
-            <!-- Department Leave Requests -->
-            <Border Background="White" CornerRadius="14" Padding="22" BorderBrush="#FFE5E7EB" BorderThickness="1">
+            <!-- Department Shift Allocations -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
                 <StackPanel>
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="Department Leave Requests" FontSize="16" FontWeight="Bold" Foreground="#FF1F2937" VerticalAlignment="Center"/>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button x:Name="btnApproveLeave" Content="Approve Selected" Background="#10B981" Foreground="White"
-                                    FontWeight="Bold" FontSize="13" Padding="14,7" BorderThickness="0" Cursor="Hand" Margin="0,0,8,0"/>
-                            <Button x:Name="btnRejectLeave" Content="Reject Selected" Background="#EF4444" Foreground="White"
-                                    FontWeight="Bold" FontSize="13" Padding="14,7" BorderThickness="0" Cursor="Hand"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <DataGrid x:Name="dgTeamLeaves" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
-                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34"
-                              BorderBrush="#FFE5E7EB" BorderThickness="1" MinHeight="180">
+                    <TextBlock Text="Department Shift Allocations" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+                    <DataGrid x:Name="dgTeamShifts" Style="{StaticResource EnterpriseDataGrid}" MaxHeight="180">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Leave ID" Binding="{Binding LeaveID}" Width="70"/>
-                            <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" Width="150"/>
-                            <DataGridTextColumn Header="Type" Binding="{Binding LeaveType}" Width="80"/>
-                            <DataGridTextColumn Header="Dates" Binding="{Binding DateRangeDisplay}" Width="190"/>
-                            <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="*"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="95"/>
+                            <DataGridTextColumn Header="Schedule ID" Binding="{Binding ScheduleID}" Width="85"/>
+                            <DataGridTextColumn Header="Employee ID" Binding="{Binding EmployeeID}" Width="90"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding FormattedDate}" Width="190"/>
+                            <DataGridTextColumn Header="Shift Window" Binding="{Binding TimeDisplay}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Leave Requests -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Leave Requests" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="btnApproveLeave" Content="Approve" Style="{StaticResource ApproveButton}" Margin="0,0,8,0"/>
+                            <Button x:Name="btnRejectLeave" Content="Reject" Style="{StaticResource DangerButton}"/>
+                        </StackPanel>
+                    </Grid>
+                    <DataGrid x:Name="dgTeamLeaves" Style="{StaticResource EnterpriseDataGrid}" MaxHeight="180">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding LeaveID}" Width="50"/>
+                            <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" Width="140"/>
+                            <DataGridTextColumn Header="Type" Binding="{Binding LeaveType}" Width="75"/>
+                            <DataGridTextColumn Header="Dates" Binding="{Binding DateRangeDisplay}" Width="180"/>
+                            <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="*"/>
+                            <DataGridTemplateColumn Header="Status" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding StatusBg}" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding Status}" FontSize="10" FontWeight="SemiBold" Foreground="{Binding StatusFg}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Attendance Correction Requests -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Attendance Correction Requests" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="btnApproveCorr" Content="Approve" Style="{StaticResource ApproveButton}" Margin="0,0,8,0"/>
+                            <Button x:Name="btnRejectCorr" Content="Reject" Style="{StaticResource DangerButton}"/>
+                        </StackPanel>
+                    </Grid>
+                    <DataGrid x:Name="dgCorrections" Style="{StaticResource EnterpriseDataGrid}" MaxHeight="160">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding CorrectionID}" Width="50"/>
+                            <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" Width="135"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding DateDisplay}" Width="105"/>
+                            <DataGridTextColumn Header="Req. In" Binding="{Binding RequestedInDisplay}" Width="80"/>
+                            <DataGridTextColumn Header="Req. Out" Binding="{Binding RequestedOutDisplay}" Width="80"/>
+                            <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="*"/>
+                            <DataGridTemplateColumn Header="Status" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding StatusBg}" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding Status}" FontSize="10" FontWeight="SemiBold" Foreground="{Binding StatusFg}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Performance Evaluation Form -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="Submit Performance Evaluation" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.4*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="0.7*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="2*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Employee" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbEvalEmployee" Style="{StaticResource EnterpriseComboBox}" DisplayMemberPath="DisplayLabel"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Rating (1-5)" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="cbEvalRating" Style="{StaticResource EnterpriseComboBox}" SelectedIndex="3">
+                                <ComboBoxItem Content="1"/>
+                                <ComboBoxItem Content="2"/>
+                                <ComboBoxItem Content="3"/>
+                                <ComboBoxItem Content="4"/>
+                                <ComboBoxItem Content="5"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Review Notes" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtEvalReview" Style="{StaticResource EnterpriseTextBox}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Button x:Name="btnSaveEvaluation" Content="Save Evaluation" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
 
